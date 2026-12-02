@@ -37,6 +37,12 @@ def Xform "Galbot_Zero"
         {
             over "differential_controller"
             {
+                over "ros2_subscribe_twist"
+                {
+                    custom string inputs:nodeNamespace = ""
+                    custom string inputs:topicName = "cmd_vel"
+                }
+
                 over "ArticulationController"
                 {
                     custom token[] inputs:jointNames = ["left_wheel_joint", "right_wheel_joint"]
@@ -52,11 +58,24 @@ def Xform "Galbot_Zero"
                 }
             }
 
+            # Authored here, not in ROS=fiveages: this Chassis payload is the
+            # stronger opinion, so namespace / frame edits in fiveages.usda do
+            # not win. Same contract as G1D: /tf is world→odom→base_footprint.
+            # robot_state_publisher owns base_footprint→base_link and the links.
             over "ROS_Odometry"
             {
+                over "ReadSimTime"
+                {
+                    custom bool inputs:resetOnStop = 1
+                }
+
+                # URDF base_footprint is identity to chassis base_link.
+                # /Galbot_Zero/base_link is the lift mount (xacro offset
+                # -0.1045 0 0.1504). Latching that prim and still letting RSP
+                # publish the offset double-counts it, same as G1D's hub vs deck.
                 over "ComputeOdometry"
                 {
-                    custom rel inputs:chassisPrim = </Galbot_Zero> (
+                    custom rel inputs:chassisPrim = </Galbot_Zero/chassis/base_link> (
                         customData = {
                             dictionary omni = {
                                 dictionary graph = {
@@ -65,6 +84,219 @@ def Xform "Galbot_Zero"
                             }
                         }
                     )
+                }
+
+                over "PublisherOdometry"
+                {
+                    custom string inputs:chassisFrameId = "base_footprint"
+                    custom string inputs:nodeNamespace = ""
+                    custom string inputs:odomFrameId = "odom"
+                    custom string inputs:topicName = "odom"
+                }
+
+                over "TFOdom2Robot"
+                {
+                    custom string inputs:childFrameId = "base_footprint"
+                    custom string inputs:nodeNamespace = ""
+                    custom string inputs:parentFrameId = "odom"
+                    custom string inputs:topicName = "tf"
+                }
+
+                over "TFWorld2Odom"
+                {
+                    custom string inputs:childFrameId = "odom"
+                    custom string inputs:nodeNamespace = ""
+                    custom string inputs:parentFrameId = "world"
+                    custom string inputs:topicName = "tf"
+                    prepend quatd inputs:rotation.connect = </Galbot_Zero/chassis/Graphs/ROS_Odometry/LatchWorld2Odom.outputs:rotation>
+                    prepend vector3d inputs:translation.connect = </Galbot_Zero/chassis/Graphs/ROS_Odometry/LatchWorld2Odom.outputs:translation>
+                }
+
+                # Whole-chassis PoseTree. fiveages turns this off; RSP publishes
+                # the link tree. Target stays on the rigid body if a non-fiveages
+                # ROS mode still runs it.
+                over "TFRobot"
+                {
+                    custom string inputs:nodeNamespace = ""
+                    custom string inputs:topicName = "tf"
+                    custom rel inputs:targetPrims = </Galbot_Zero/chassis/base_link> (
+                        customData = {
+                            dictionary omni = {
+                                dictionary graph = {
+                                    string relType = "target"
+                                }
+                            }
+                        }
+                    )
+                }
+
+                def OmniGraphNode "ComputeWorldChassis"
+                {
+                    custom uint inputs:execIn (
+                        customData = {
+                            bool isExecution = 1
+                        }
+                    )
+                    prepend uint inputs:execIn.connect = </Galbot_Zero/chassis/Graphs/ROS_Odometry/OnPlaybackTick.outputs:tick>
+                    custom rel inputs:parentPrim (
+                        customData = {
+                            dictionary omni = {
+                                dictionary graph = {
+                                    string relType = "target"
+                                }
+                            }
+                        }
+                    )
+                    custom rel inputs:targetPrims = </Galbot_Zero/chassis/base_link> (
+                        customData = {
+                            dictionary omni = {
+                                dictionary graph = {
+                                    string relType = "target"
+                                }
+                            }
+                        }
+                    )
+                    token node:type = "isaacsim.core.nodes.IsaacComputeTransformTree"
+                    int node:typeVersion = 1
+                    custom token[] outputs:childFrames
+                    custom uint outputs:execOut (
+                        customData = {
+                            bool isExecution = 1
+                        }
+                    )
+                    custom double4[] outputs:orientations
+                    custom token[] outputs:parentFrames
+                    custom double3[] outputs:translations
+                }
+
+                def OmniGraphNode "ChassisWorldTranslation"
+                {
+                    custom double3[] inputs:array
+                    prepend double3[] inputs:array.connect = </Galbot_Zero/chassis/Graphs/ROS_Odometry/ComputeWorldChassis.outputs:translations>
+                    custom int inputs:index = 0
+                    token node:type = "omni.graph.nodes.ArrayIndex"
+                    int node:typeVersion = 1
+                    custom double3 outputs:value
+                }
+
+                def OmniGraphNode "ChassisWorldOrientation"
+                {
+                    custom double4[] inputs:array
+                    prepend double4[] inputs:array.connect = </Galbot_Zero/chassis/Graphs/ROS_Odometry/ComputeWorldChassis.outputs:orientations>
+                    custom int inputs:index = 0
+                    token node:type = "omni.graph.nodes.ArrayIndex"
+                    int node:typeVersion = 1
+                    custom double4 outputs:value
+                }
+
+                def OmniGraphNode "LatchWorld2Odom"
+                {
+                    custom uint inputs:execIn (
+                        customData = {
+                            bool isExecution = 1
+                        }
+                    )
+                    prepend uint inputs:execIn.connect = </Galbot_Zero/chassis/Graphs/ROS_Odometry/ComputeWorldChassis.outputs:execOut>
+                    custom double3 inputs:translationIn
+                    prepend double3 inputs:translationIn.connect = </Galbot_Zero/chassis/Graphs/ROS_Odometry/ChassisWorldTranslation.outputs:value>
+                    custom double4 inputs:orientationIn
+                    prepend double4 inputs:orientationIn.connect = </Galbot_Zero/chassis/Graphs/ROS_Odometry/ChassisWorldOrientation.outputs:value>
+                    custom vector3d inputs:odomTranslation
+                    prepend vector3d inputs:odomTranslation.connect = </Galbot_Zero/chassis/Graphs/ROS_Odometry/ComputeOdometry.outputs:position>
+                    custom double inputs:simTime
+                    prepend double inputs:simTime.connect = </Galbot_Zero/chassis/Graphs/ROS_Odometry/ReadSimTime.outputs:simulationTime>
+                    custom double inputs:frame
+                    prepend double inputs:frame.connect = </Galbot_Zero/chassis/Graphs/ROS_Odometry/OnPlaybackTick.outputs:frame>
+                    custom double inputs:footprintZ = 0
+                    custom bool inputs:usePath = 0
+                    custom string inputs:script = """
+def setup(db):
+    db.state.latched = False
+    db.state.lastSimTime = -1.0
+    db.state.lastFrame = -1.0
+    db.state.settle = 0
+
+def cleanup(db):
+    db.state.latched = False
+    db.state.lastSimTime = -1.0
+    db.state.lastFrame = -1.0
+    db.state.settle = 0
+
+def _sample(db):
+    t = db.inputs.translationIn
+    q = db.inputs.orientationIn
+    db.state.tx = float(t[0])
+    db.state.ty = float(t[1])
+    db.state.tz = float(t[2])
+    # ComputeTransformTree orientations are (x, y, z, w).
+    db.state.qx = float(q[0])
+    db.state.qy = float(q[1])
+    db.state.qz = float(q[2])
+    db.state.qw = float(q[3])
+    db.state.latched = True
+
+def compute(db):
+    sim_t = float(db.inputs.simTime)
+    frame = float(db.inputs.frame)
+    last_t = float(db.state.lastSimTime)
+    last_f = float(db.state.lastFrame)
+    t = db.inputs.translationIn
+    odom = db.inputs.odomTranslation
+    ox = float(odom[0]); oy = float(odom[1]); oz = float(odom[2])
+    restart = (
+        (not db.state.latched)
+        or (last_t < 0.0)
+        or (sim_t + 1e-9 < last_t)
+        or (last_f >= 0.0 and frame + 0.5 < last_f)
+    )
+    if db.state.latched and (ox * ox + oy * oy + oz * oz) < 1e-4:
+        dx = float(t[0]) - float(db.state.tx)
+        dy = float(t[1]) - float(db.state.ty)
+        if (dx * dx + dy * dy) > 0.01:
+            restart = True
+    if restart:
+        db.state.settle = 5
+    if (not db.state.latched) or int(db.state.settle) > 0:
+        _sample(db)
+        if int(db.state.settle) > 0:
+            db.state.settle = int(db.state.settle) - 1
+    db.state.lastSimTime = sim_t
+    db.state.lastFrame = frame
+    z = float(db.inputs.footprintZ)
+    db.outputs.translation = (db.state.tx, db.state.ty, db.state.tz - z)
+    db.outputs.rotation = (db.state.qx, db.state.qy, db.state.qz, db.state.qw)
+    return True
+"""
+                    token node:type = "omni.graph.scriptnode.ScriptNode"
+                    int node:typeVersion = 2
+                    custom uint outputs:execOut (
+                        customData = {
+                            bool isExecution = 1
+                        }
+                    )
+                    custom vector3d outputs:translation
+                    custom quatd outputs:rotation
+                    custom bool state:latched = 0
+                    custom double state:lastSimTime = -1
+                    custom double state:lastFrame = -1
+                    custom int state:settle = 0
+                    custom double state:tx = 0
+                    custom double state:ty = 0
+                    custom double state:tz = 0
+                    custom double state:qx = 0
+                    custom double state:qy = 0
+                    custom double state:qz = 0
+                    custom double state:qw = 1
+                    custom bool state:omni_initialized
+                }
+            }
+
+            over "ROS_LidarRTX"
+            {
+                over "LaserScanPublish"
+                {
+                    custom string inputs:nodeNamespace = ""
+                    custom string inputs:topicName = "laser_scan"
                 }
             }
         }

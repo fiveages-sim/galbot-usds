@@ -1,0 +1,281 @@
+#usda 1.0
+(
+    defaultPrim = "SteeringChassis"
+    metersPerUnit = 1
+    subLayers = [
+        @./physics.usda@
+    ]
+    upAxis = "Z"
+)
+
+over "SteeringChassis"
+{
+    over "base_link" (
+        prepend apiSchemas = ["NewtonArticulationRootAPI"]
+    )
+    {
+        bool newton:selfCollisionEnabled = 0
+    }
+
+    over "joints"
+    {
+        over "wheel_steering_joint1" (
+            prepend apiSchemas = ["MjcJointAPI"]
+            delete apiSchemas = ["PhysicsJointStateAPI:angular", "PhysicsDriveAPI:angular"]
+        )
+        {
+            float drive:angular:physics:damping = None
+            float drive:angular:physics:maxForce = None
+            float drive:angular:physics:stiffness = None
+            float drive:angular:physics:targetPosition = None
+            float drive:angular:physics:targetVelocity = None
+            uniform token drive:angular:physics:type = None
+            uniform double mjc:armature = 0.05
+            uniform double mjc:damping = 1
+            uniform token mjc:actuatorfrclimited = "auto"
+            uniform double mjc:actuatorfrcrange:min = -120
+            uniform double mjc:actuatorfrcrange:max = 120
+        }
+
+        over "wheel_driving_joint1" (
+            prepend apiSchemas = ["MjcJointAPI"]
+            delete apiSchemas = ["PhysicsJointStateAPI:angular", "PhysicsDriveAPI:angular"]
+        )
+        {
+            float drive:angular:physics:damping = None
+            float drive:angular:physics:maxForce = None
+            float drive:angular:physics:stiffness = None
+            float drive:angular:physics:targetPosition = None
+            float drive:angular:physics:targetVelocity = None
+            uniform token drive:angular:physics:type = None
+            uniform double mjc:armature = 0.03
+            uniform double mjc:damping = 0.5
+            uniform token mjc:actuatorfrclimited = "auto"
+            uniform double mjc:actuatorfrcrange:min = -1000
+            uniform double mjc:actuatorfrcrange:max = 1000
+        }
+
+        over "wheel_steering_joint2" (
+            prepend apiSchemas = ["MjcJointAPI"]
+            delete apiSchemas = ["PhysicsJointStateAPI:angular", "PhysicsDriveAPI:angular"]
+        )
+        {
+            float drive:angular:physics:damping = None
+            float drive:angular:physics:maxForce = None
+            float drive:angular:physics:stiffness = None
+            float drive:angular:physics:targetPosition = None
+            float drive:angular:physics:targetVelocity = None
+            uniform token drive:angular:physics:type = None
+            uniform double mjc:armature = 0.05
+            uniform double mjc:damping = 1
+            uniform token mjc:actuatorfrclimited = "auto"
+            uniform double mjc:actuatorfrcrange:min = -120
+            uniform double mjc:actuatorfrcrange:max = 120
+        }
+
+        over "wheel_driving_joint2" (
+            prepend apiSchemas = ["MjcJointAPI"]
+            delete apiSchemas = ["PhysicsJointStateAPI:angular", "PhysicsDriveAPI:angular"]
+        )
+        {
+            float drive:angular:physics:damping = None
+            float drive:angular:physics:maxForce = None
+            float drive:angular:physics:stiffness = None
+            float drive:angular:physics:targetPosition = None
+            float drive:angular:physics:targetVelocity = None
+            uniform token drive:angular:physics:type = None
+            uniform double mjc:armature = 0.03
+            uniform double mjc:damping = 0.5
+            uniform token mjc:actuatorfrclimited = "auto"
+            uniform double mjc:actuatorfrcrange:min = -1000
+            uniform double mjc:actuatorfrcrange:max = 1000
+        }
+
+        over "wheel_steering_joint3" (
+            prepend apiSchemas = ["MjcJointAPI"]
+            delete apiSchemas = ["PhysicsJointStateAPI:angular", "PhysicsDriveAPI:angular"]
+        )
+        {
+            float drive:angular:physics:damping = None
+            float drive:angular:physics:maxForce = None
+            float drive:angular:physics:stiffness = None
+            float drive:angular:physics:targetPosition = None
+            float drive:angular:physics:targetVelocity = None
+            uniform token drive:angular:physics:type = None
+            uniform double mjc:armature = 0.05
+            uniform double mjc:damping = 1
+            uniform token mjc:actuatorfrclimited = "auto"
+            uniform double mjc:actuatorfrcrange:min = -120
+            uniform double mjc:actuatorfrcrange:max = 120
+        }
+
+        over "wheel_driving_joint3" (
+            prepend apiSchemas = ["MjcJointAPI"]
+            delete apiSchemas = ["PhysicsJointStateAPI:angular", "PhysicsDriveAPI:angular"]
+        )
+        {
+            float drive:angular:physics:damping = None
+            float drive:angular:physics:maxForce = None
+            float drive:angular:physics:stiffness = None
+            float drive:angular:physics:targetPosition = None
+            float drive:angular:physics:targetVelocity = None
+            uniform token drive:angular:physics:type = None
+            uniform double mjc:armature = 0.03
+            uniform double mjc:damping = 0.5
+            uniform token mjc:actuatorfrclimited = "auto"
+            uniform double mjc:actuatorfrcrange:min = -1000
+            uniform double mjc:actuatorfrcrange:max = 1000
+        }
+
+        over "wheel_steering_joint4" (
+            prepend apiSchemas = ["MjcJointAPI"]
+            delete apiSchemas = ["PhysicsJointStateAPI:angular", "PhysicsDriveAPI:angular"]
+        )
+        {
+            float drive:angular:physics:damping = None
+            float drive:angular:physics:maxForce = None
+            float drive:angular:physics:stiffness = None
+            float drive:angular:physics:targetPosition = None
+            float drive:angular:physics:targetVelocity = None
+            uniform token drive:angular:physics:type = None
+            uniform double mjc:armature = 0.05
+            uniform double mjc:damping = 1
+            uniform token mjc:actuatorfrclimited = "auto"
+            uniform double mjc:actuatorfrcrange:min = -120
+            uniform double mjc:actuatorfrcrange:max = 120
+        }
+
+        over "wheel_driving_joint4" (
+            prepend apiSchemas = ["MjcJointAPI"]
+            delete apiSchemas = ["PhysicsJointStateAPI:angular", "PhysicsDriveAPI:angular"]
+        )
+        {
+            float drive:angular:physics:damping = None
+            float drive:angular:physics:maxForce = None
+            float drive:angular:physics:stiffness = None
+            float drive:angular:physics:targetPosition = None
+            float drive:angular:physics:targetVelocity = None
+            uniform token drive:angular:physics:type = None
+            uniform double mjc:armature = 0.03
+            uniform double mjc:damping = 0.5
+            uniform token mjc:actuatorfrclimited = "auto"
+            uniform double mjc:actuatorfrcrange:min = -1000
+            uniform double mjc:actuatorfrcrange:max = 1000
+        }
+    }
+
+    def Scope "actuators"
+    {
+        def MjcActuator "wheel_steering_joint1"
+        {
+            uniform token mjc:gainType = "fixed"
+            uniform token mjc:biasType = "affine"
+            uniform double[] mjc:gainPrm = [1000, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+            uniform double[] mjc:biasPrm = [0, -1000, -250, 0, 0, 0, 0, 0, 0, 0]
+            uniform token mjc:forceLimited = "true"
+            uniform double mjc:forceRange:min = -120
+            uniform double mjc:forceRange:max = 120
+            uniform token mjc:ctrlLimited = "true"
+            uniform double mjc:ctrlRange:min = -2.965047
+            uniform double mjc:ctrlRange:max = 2.965047
+            rel mjc:target = </SteeringChassis/joints/wheel_steering_joint1>
+        }
+
+        def MjcActuator "wheel_driving_joint1"
+        {
+            uniform token mjc:gainType = "fixed"
+            uniform token mjc:biasType = "affine"
+            uniform double[] mjc:gainPrm = [100, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+            uniform double[] mjc:biasPrm = [0, 0, -100, 0, 0, 0, 0, 0, 0, 0]
+            uniform token mjc:forceLimited = "true"
+            uniform double mjc:forceRange:min = -1000
+            uniform double mjc:forceRange:max = 1000
+            uniform token mjc:ctrlLimited = "false"
+            rel mjc:target = </SteeringChassis/joints/wheel_driving_joint1>
+        }
+
+        def MjcActuator "wheel_steering_joint2"
+        {
+            uniform token mjc:gainType = "fixed"
+            uniform token mjc:biasType = "affine"
+            uniform double[] mjc:gainPrm = [1000, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+            uniform double[] mjc:biasPrm = [0, -1000, -250, 0, 0, 0, 0, 0, 0, 0]
+            uniform token mjc:forceLimited = "true"
+            uniform double mjc:forceRange:min = -120
+            uniform double mjc:forceRange:max = 120
+            uniform token mjc:ctrlLimited = "true"
+            uniform double mjc:ctrlRange:min = -2.965047
+            uniform double mjc:ctrlRange:max = 2.965047
+            rel mjc:target = </SteeringChassis/joints/wheel_steering_joint2>
+        }
+
+        def MjcActuator "wheel_driving_joint2"
+        {
+            uniform token mjc:gainType = "fixed"
+            uniform token mjc:biasType = "affine"
+            uniform double[] mjc:gainPrm = [100, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+            uniform double[] mjc:biasPrm = [0, 0, -100, 0, 0, 0, 0, 0, 0, 0]
+            uniform token mjc:forceLimited = "true"
+            uniform double mjc:forceRange:min = -1000
+            uniform double mjc:forceRange:max = 1000
+            uniform token mjc:ctrlLimited = "false"
+            rel mjc:target = </SteeringChassis/joints/wheel_driving_joint2>
+        }
+
+        def MjcActuator "wheel_steering_joint3"
+        {
+            uniform token mjc:gainType = "fixed"
+            uniform token mjc:biasType = "affine"
+            uniform double[] mjc:gainPrm = [1000, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+            uniform double[] mjc:biasPrm = [0, -1000, -250, 0, 0, 0, 0, 0, 0, 0]
+            uniform token mjc:forceLimited = "true"
+            uniform double mjc:forceRange:min = -120
+            uniform double mjc:forceRange:max = 120
+            uniform token mjc:ctrlLimited = "true"
+            uniform double mjc:ctrlRange:min = -2.965047
+            uniform double mjc:ctrlRange:max = 2.965047
+            rel mjc:target = </SteeringChassis/joints/wheel_steering_joint3>
+        }
+
+        def MjcActuator "wheel_driving_joint3"
+        {
+            uniform token mjc:gainType = "fixed"
+            uniform token mjc:biasType = "affine"
+            uniform double[] mjc:gainPrm = [100, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+            uniform double[] mjc:biasPrm = [0, 0, -100, 0, 0, 0, 0, 0, 0, 0]
+            uniform token mjc:forceLimited = "true"
+            uniform double mjc:forceRange:min = -1000
+            uniform double mjc:forceRange:max = 1000
+            uniform token mjc:ctrlLimited = "false"
+            rel mjc:target = </SteeringChassis/joints/wheel_driving_joint3>
+        }
+
+        def MjcActuator "wheel_steering_joint4"
+        {
+            uniform token mjc:gainType = "fixed"
+            uniform token mjc:biasType = "affine"
+            uniform double[] mjc:gainPrm = [1000, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+            uniform double[] mjc:biasPrm = [0, -1000, -250, 0, 0, 0, 0, 0, 0, 0]
+            uniform token mjc:forceLimited = "true"
+            uniform double mjc:forceRange:min = -120
+            uniform double mjc:forceRange:max = 120
+            uniform token mjc:ctrlLimited = "true"
+            uniform double mjc:ctrlRange:min = -2.965047
+            uniform double mjc:ctrlRange:max = 2.965047
+            rel mjc:target = </SteeringChassis/joints/wheel_steering_joint4>
+        }
+
+        def MjcActuator "wheel_driving_joint4"
+        {
+            uniform token mjc:gainType = "fixed"
+            uniform token mjc:biasType = "affine"
+            uniform double[] mjc:gainPrm = [100, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+            uniform double[] mjc:biasPrm = [0, 0, -100, 0, 0, 0, 0, 0, 0, 0]
+            uniform token mjc:forceLimited = "true"
+            uniform double mjc:forceRange:min = -1000
+            uniform double mjc:forceRange:max = 1000
+            uniform token mjc:ctrlLimited = "false"
+            rel mjc:target = </SteeringChassis/joints/wheel_driving_joint4>
+        }
+    }
+}

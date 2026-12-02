@@ -1,0 +1,832 @@
+#usda 1.0
+(
+    customLayerData = {
+        dictionary cameraSettings = {
+            dictionary Front = {
+                double3 position = (5, 0, 0)
+                double radius = 5
+            }
+            dictionary Perspective = {
+                double3 position = (-2.0128597131640027, 0.5197113178914354, 1.1616106627618275)
+                double3 target = (1.6477333322119199, -1.1842518256820664, -0.04323848032247746)
+            }
+            dictionary Right = {
+                double3 position = (0, -5, 0)
+                double radius = 5
+            }
+            dictionary Top = {
+                double3 position = (0, 0, 5)
+                double radius = 5
+            }
+            string boundCamera = "/OmniverseKit_Persp"
+        }
+        dictionary metricsAssembler = {
+            dictionary "/Arms/left_link7/camera_stand_left" = {
+            }
+            dictionary "/Arms/left_link7/camera_stand_right" = {
+            }
+            dictionary "/Arms/right_link7/camera_stand_right" = {
+            }
+            int version = 1
+        }
+        dictionary omni_layer = {
+            string authoring_layer = "./Arms.usda"
+            dictionary locked = {
+            }
+            dictionary muteness = {
+            }
+        }
+        dictionary renderSettings = {
+        }
+    }
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Scope "Instances"
+{
+    def Xform "mesh" (
+        prepend references = @./geometries.usd@</Geometries/mesh>
+    )
+    {
+        over "mesh" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/mesh/VisualMaterials/white>
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "white" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/white>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "mesh_1" (
+        prepend references = @./geometries.usd@</Geometries/mesh_1>
+    )
+    {
+        over "mesh_1"
+        {
+            over "orange" (
+                apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                custom rel material:binding
+                prepend rel material:binding = </Instances/mesh_1/VisualMaterials/orange>
+            }
+
+            over "gray" (
+                apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                custom rel material:binding
+                prepend rel material:binding = </Instances/mesh_1/VisualMaterials/gray>
+            }
+
+            over "white" (
+                apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                custom rel material:binding
+                prepend rel material:binding = </Instances/mesh_1/VisualMaterials/white>
+            }
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "orange" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/orange>
+            )
+            {
+            }
+
+            def Material "gray" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/gray>
+            )
+            {
+            }
+
+            def Material "white" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/white>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "mesh_2" (
+        prepend references = @./geometries.usd@</Geometries/mesh_2>
+    )
+    {
+        over "mesh_2" (
+            apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI", "MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/mesh_2/VisualMaterials/DefaultMaterial>
+            token physics:approximation = "convexHull"
+            uniform token purpose = "guide"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "DefaultMaterial" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/DefaultMaterial>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "mesh_3" (
+        prepend references = @./geometries.usd@</Geometries/mesh_3>
+    )
+    {
+        over "mesh_3" (
+            apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI", "MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/mesh_3/VisualMaterials/DefaultMaterial>
+            token physics:approximation = "convexHull"
+            uniform token purpose = "guide"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "DefaultMaterial" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/DefaultMaterial>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "mesh_4" (
+        prepend references = @./geometries.usd@</Geometries/mesh_4>
+    )
+    {
+        over "mesh_4" (
+            apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI", "MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/mesh_4/VisualMaterials/DefaultMaterial>
+            token physics:approximation = "convexHull"
+            uniform token purpose = "guide"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "DefaultMaterial" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/DefaultMaterial>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "mesh_5" (
+        prepend references = @./geometries.usd@</Geometries/mesh_5>
+    )
+    {
+        over "mesh_5" (
+            apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI", "MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/mesh_5/VisualMaterials/DefaultMaterial>
+            token physics:approximation = "convexHull"
+            uniform token purpose = "guide"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "DefaultMaterial" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/DefaultMaterial>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "mesh_6" (
+        prepend references = @./geometries.usd@</Geometries/mesh_6>
+    )
+    {
+        over "mesh_6"
+        {
+            over "orange" (
+                apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                custom rel material:binding
+                prepend rel material:binding = </Instances/mesh_6/VisualMaterials/orange>
+            }
+
+            over "gray" (
+                apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                custom rel material:binding
+                prepend rel material:binding = </Instances/mesh_6/VisualMaterials/gray>
+            }
+
+            over "white" (
+                apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                custom rel material:binding
+                prepend rel material:binding = </Instances/mesh_6/VisualMaterials/white>
+            }
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "orange" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/orange>
+            )
+            {
+            }
+
+            def Material "gray" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/gray>
+            )
+            {
+            }
+
+            def Material "white" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/white>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "mesh_7" (
+        prepend references = @./geometries.usd@</Geometries/mesh_7>
+    )
+    {
+        over "mesh_7" (
+            apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI", "MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/mesh_7/VisualMaterials/DefaultMaterial>
+            token physics:approximation = "convexHull"
+            uniform token purpose = "guide"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "DefaultMaterial" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/DefaultMaterial>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "mesh_8" (
+        prepend references = @./geometries.usd@</Geometries/mesh_8>
+    )
+    {
+        over "mesh_8" (
+            apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI", "MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/mesh_8/VisualMaterials/DefaultMaterial>
+            token physics:approximation = "convexHull"
+            uniform token purpose = "guide"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "DefaultMaterial" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/DefaultMaterial>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "mesh_9" (
+        prepend references = @./geometries.usd@</Geometries/mesh_9>
+    )
+    {
+        over "mesh_9" (
+            apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI", "MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/mesh_9/VisualMaterials/DefaultMaterial>
+            token physics:approximation = "convexHull"
+            uniform token purpose = "guide"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "DefaultMaterial" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/DefaultMaterial>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "mesh_10" (
+        prepend references = @./geometries.usd@</Geometries/mesh_10>
+    )
+    {
+        over "mesh_10"
+        {
+            over "gray" (
+                apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                custom rel material:binding
+                prepend rel material:binding = </Instances/mesh_10/VisualMaterials/gray>
+            }
+
+            over "orange" (
+                apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                custom rel material:binding
+                prepend rel material:binding = </Instances/mesh_10/VisualMaterials/orange>
+            }
+
+            over "white" (
+                apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                custom rel material:binding
+                prepend rel material:binding = </Instances/mesh_10/VisualMaterials/white>
+            }
+
+            over "orange0" (
+                apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                custom rel material:binding
+                prepend rel material:binding = </Instances/mesh_10/VisualMaterials/orange>
+            }
+
+            over "gray0" (
+                apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                custom rel material:binding
+                prepend rel material:binding = </Instances/mesh_10/VisualMaterials/gray>
+            }
+
+            over "white0" (
+                apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                custom rel material:binding
+                prepend rel material:binding = </Instances/mesh_10/VisualMaterials/white>
+            }
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "gray" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/gray>
+            )
+            {
+            }
+
+            def Material "orange" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/orange>
+            )
+            {
+            }
+
+            def Material "white" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/white>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "mesh_11" (
+        prepend references = @./geometries.usd@</Geometries/mesh_11>
+    )
+    {
+        over "mesh_11" (
+            apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI", "MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/mesh_11/VisualMaterials/DefaultMaterial>
+            token physics:approximation = "convexHull"
+            uniform token purpose = "guide"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "DefaultMaterial" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/DefaultMaterial>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "mesh_12" (
+        prepend references = @./geometries.usd@</Geometries/mesh_12>
+    )
+    {
+        over "mesh_12"
+        {
+            over "gray" (
+                apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                custom rel material:binding
+                prepend rel material:binding = </Instances/mesh_12/VisualMaterials/gray>
+            }
+
+            over "orange" (
+                apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                custom rel material:binding
+                prepend rel material:binding = </Instances/mesh_12/VisualMaterials/orange>
+            }
+
+            over "white" (
+                apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                custom rel material:binding
+                prepend rel material:binding = </Instances/mesh_12/VisualMaterials/white>
+            }
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "gray" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/gray>
+            )
+            {
+            }
+
+            def Material "orange" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/orange>
+            )
+            {
+            }
+
+            def Material "white" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/white>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "mesh_13" (
+        prepend references = @./geometries.usd@</Geometries/mesh_13>
+    )
+    {
+        over "mesh_13" (
+            apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI", "MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/mesh_13/VisualMaterials/DefaultMaterial>
+            token physics:approximation = "convexHull"
+            uniform token purpose = "guide"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "DefaultMaterial" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/DefaultMaterial>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "mesh_14" (
+        prepend references = @./geometries.usd@</Geometries/mesh_14>
+    )
+    {
+        over "mesh_14" (
+            apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI", "MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/mesh_14/VisualMaterials/DefaultMaterial>
+            token physics:approximation = "convexHull"
+            uniform token purpose = "guide"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "DefaultMaterial" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/DefaultMaterial>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "mesh_15" (
+        prepend references = @./geometries.usd@</Geometries/mesh_15>
+    )
+    {
+        over "mesh_15"
+        {
+            over "orange" (
+                apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                custom rel material:binding
+                prepend rel material:binding = </Instances/mesh_15/VisualMaterials/orange>
+            }
+
+            over "black" (
+                apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                custom rel material:binding
+                prepend rel material:binding = </Instances/mesh_15/VisualMaterials/black>
+            }
+
+            over "white" (
+                apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                custom rel material:binding
+                prepend rel material:binding = </Instances/mesh_15/VisualMaterials/white>
+            }
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "orange" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/orange>
+            )
+            {
+            }
+
+            def Material "black" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/black>
+            )
+            {
+            }
+
+            def Material "white" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/white>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "mesh_16" (
+        prepend references = @./geometries.usd@</Geometries/mesh_16>
+    )
+    {
+        over "mesh_16" (
+            apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI", "MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/mesh_16/VisualMaterials/DefaultMaterial>
+            token physics:approximation = "convexHull"
+            uniform token purpose = "guide"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "DefaultMaterial" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/DefaultMaterial>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "mesh_17" (
+        prepend references = @./geometries.usd@</Geometries/mesh_17>
+    )
+    {
+        over "mesh_17"
+        {
+            over "black" (
+                apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                custom rel material:binding
+                prepend rel material:binding = </Instances/mesh_17/VisualMaterials/black>
+            }
+
+            over "white" (
+                apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                custom rel material:binding
+                prepend rel material:binding = </Instances/mesh_17/VisualMaterials/white>
+            }
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "black" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/black>
+            )
+            {
+            }
+
+            def Material "white" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/white>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "mesh_18" (
+        prepend references = @./geometries.usd@</Geometries/mesh_18>
+    )
+    {
+        over "mesh_18" (
+            apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI", "MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/mesh_18/VisualMaterials/DefaultMaterial>
+            token physics:approximation = "convexHull"
+            uniform token purpose = "guide"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "DefaultMaterial" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/DefaultMaterial>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "mesh_19" (
+        prepend references = @./geometries.usd@</Geometries/mesh_19>
+    )
+    {
+        over "mesh_19" (
+            apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI", "MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/mesh_19/VisualMaterials/DefaultMaterial>
+            token physics:approximation = "convexHull"
+            uniform token purpose = "guide"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "DefaultMaterial" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/DefaultMaterial>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "mesh_20" (
+        prepend references = @./geometries.usd@</Geometries/mesh_20>
+    )
+    {
+        over "mesh_20" (
+            apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI", "MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/mesh_20/VisualMaterials/DefaultMaterial>
+            token physics:approximation = "convexHull"
+            uniform token purpose = "guide"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "DefaultMaterial" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/DefaultMaterial>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "mesh_21" (
+        prepend references = @./geometries.usd@</Geometries/mesh_21>
+    )
+    {
+        over "mesh_21"
+        {
+            over "black_002" (
+                apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                custom rel material:binding
+                prepend rel material:binding = </Instances/mesh_21/VisualMaterials/black>
+            }
+
+            over "white_002" (
+                apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                custom rel material:binding
+                prepend rel material:binding = </Instances/mesh_21/VisualMaterials/white>
+            }
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "black" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/black>
+            )
+            {
+            }
+
+            def Material "white" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/white>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "mesh_22" (
+        prepend references = @./geometries.usd@</Geometries/mesh_22>
+    )
+    {
+        over "mesh_22" (
+            apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI", "MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/mesh_22/VisualMaterials/DefaultMaterial>
+            token physics:approximation = "convexHull"
+            uniform token purpose = "guide"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "DefaultMaterial" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/DefaultMaterial>
+            )
+            {
+            }
+        }
+    }
+}
+

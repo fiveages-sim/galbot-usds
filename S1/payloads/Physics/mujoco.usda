@@ -1,0 +1,222 @@
+#usda 1.0
+(
+    customLayerData = {
+        dictionary cameraSettings = {
+            dictionary Front = {
+                double3 position = (5, 0, 0)
+                double radius = 5
+            }
+            dictionary Perspective = {
+                double3 position = (1.8062746182576825, 2.1494246154330496, 2.3573372233154326)
+                double3 target = (-0.558658422188246, -0.77515157904342, -0.6351965576165544)
+            }
+            dictionary Right = {
+                double3 position = (0, -5, 0)
+                double radius = 5
+            }
+            dictionary Top = {
+                double3 position = (0, 0, 5)
+                double radius = 5
+            }
+            string boundCamera = "/OmniverseKit_Persp"
+        }
+        dictionary metricsAssembler = {
+            dictionary "/Galbot_S1/base_link/column_base_link/column_lidar/mid360" = {
+            }
+            dictionary "/Galbot_S1/head_link2/head_end_effector_mount_link/head_lidar/mid360" = {
+            }
+            int version = 1
+        }
+        dictionary omni_layer = {
+            string authoring_layer = "./Galbot_S1.usd"
+            dictionary locked = {
+            }
+            dictionary muteness = {
+            }
+        }
+        dictionary renderSettings = {
+        }
+    }
+    defaultPrim = "Galbot_S1"
+    metersPerUnit = 1
+    subLayers = [
+        @./physics.usda@
+    ]
+    upAxis = "Z"
+)
+
+over "PhysicsScene" (
+    prepend apiSchemas = ["MjcSceneAPI"]
+)
+{
+}
+
+over "Galbot_S1" (
+    prepend apiSchemas = ["NewtonArticulationRootAPI"]
+)
+{
+    bool newton:selfCollisionEnabled = 0
+
+    over "base_link"
+    {
+        uniform float mjc:gravcomp = 1
+    }
+
+    over "torso_lift_link1"
+    {
+        uniform float mjc:gravcomp = 1
+
+        over "torso_base_link"
+        {
+            over "Arms" (
+                variants = {
+                    string Physics = "mujoco"
+                }
+            )
+            {
+                over "left_link7"
+                {
+                    over "left_end_effector_mount_link"
+                    {
+                        over "Gripper_Ge103In" (
+                            variants = {
+                                string Physics = "mujoco"
+                            }
+                        )
+                        {
+                        }
+                    }
+                }
+
+                over "right_link7"
+                {
+                    over "right_end_effector_mount_link"
+                    {
+                        over "Gripper_Ge103In" (
+                            variants = {
+                                string Physics = "mujoco"
+                            }
+                        )
+                        {
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    over "head_link1"
+    {
+        uniform float mjc:gravcomp = 1
+    }
+
+    over "head_link2"
+    {
+        uniform float mjc:gravcomp = 1
+    }
+
+    over "joints"
+    {
+        over "body_joint" (
+            prepend apiSchemas = ["MjcJointAPI"]
+            delete apiSchemas = ["PhysicsJointStateAPI:linear", "PhysicsDriveAPI:linear"]
+        )
+        {
+            float drive:linear:physics:damping = None
+            float drive:linear:physics:maxForce = None
+            float drive:linear:physics:stiffness = None
+            float drive:linear:physics:targetPosition = None
+            uniform token drive:linear:physics:type = None
+            uniform bool mjc:actuatorgravcomp = 1
+            uniform double mjc:armature = 0.1
+            uniform double mjc:damping = 1
+        }
+
+        over "head_joint1" (
+            prepend apiSchemas = ["MjcJointAPI"]
+            delete apiSchemas = ["PhysicsJointStateAPI:angular", "PhysicsDriveAPI:angular"]
+        )
+        {
+            float drive:angular:physics:damping = None
+            float drive:angular:physics:maxForce = None
+            float drive:angular:physics:stiffness = None
+            float drive:angular:physics:targetPosition = None
+            uniform token drive:angular:physics:type = None
+            uniform bool mjc:actuatorgravcomp = 1
+            uniform double mjc:armature = 0.01
+            uniform double mjc:damping = 1
+        }
+
+        over "head_joint2" (
+            prepend apiSchemas = ["MjcJointAPI"]
+            delete apiSchemas = ["PhysicsJointStateAPI:angular", "PhysicsDriveAPI:angular"]
+        )
+        {
+            float drive:angular:physics:damping = None
+            float drive:angular:physics:maxForce = None
+            float drive:angular:physics:stiffness = None
+            float drive:angular:physics:targetPosition = None
+            uniform token drive:angular:physics:type = None
+            uniform bool mjc:actuatorgravcomp = 1
+            uniform double mjc:armature = 0.01
+            uniform double mjc:damping = 1
+        }
+    }
+
+    over "SteeringChassis" (
+        variants = {
+            string Physics = "mujoco"
+        }
+    )
+    {
+    }
+
+    def Scope "actuators"
+    {
+        def MjcActuator "body_joint"
+        {
+            uniform token mjc:gainType = "fixed"
+            uniform token mjc:biasType = "affine"
+            uniform double[] mjc:gainPrm = [800, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+            uniform double[] mjc:biasPrm = [0, -800, -80, 0, 0, 0, 0, 0, 0, 0]
+            uniform token mjc:forceLimited = "true"
+            uniform double mjc:forceRange:min = -100000
+            uniform double mjc:forceRange:max = 100000
+            uniform token mjc:ctrlLimited = "true"
+            uniform double mjc:ctrlRange:min = 0
+            uniform double mjc:ctrlRange:max = 0.75
+            rel mjc:target = </Galbot_S1/joints/body_joint>
+        }
+
+        def MjcActuator "head_joint1"
+        {
+            uniform token mjc:gainType = "fixed"
+            uniform token mjc:biasType = "affine"
+            uniform double[] mjc:gainPrm = [800, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+            uniform double[] mjc:biasPrm = [0, -800, -50, 0, 0, 0, 0, 0, 0, 0]
+            uniform token mjc:forceLimited = "true"
+            uniform double mjc:forceRange:min = -1000
+            uniform double mjc:forceRange:max = 1000
+            uniform token mjc:ctrlLimited = "true"
+            uniform double mjc:ctrlRange:min = -45.000103
+            uniform double mjc:ctrlRange:max = 45.000103
+            rel mjc:target = </Galbot_S1/joints/head_joint1>
+        }
+
+        def MjcActuator "head_joint2"
+        {
+            uniform token mjc:gainType = "fixed"
+            uniform token mjc:biasType = "affine"
+            uniform double[] mjc:gainPrm = [800, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+            uniform double[] mjc:biasPrm = [0, -800, -50, 0, 0, 0, 0, 0, 0, 0]
+            uniform token mjc:forceLimited = "true"
+            uniform double mjc:forceRange:min = -1000
+            uniform double mjc:forceRange:max = 1000
+            uniform token mjc:ctrlLimited = "true"
+            uniform double mjc:ctrlRange:min = -35.001987
+            uniform double mjc:ctrlRange:max = 35.001987
+            rel mjc:target = </Galbot_S1/joints/head_joint2>
+        }
+    }
+}
+

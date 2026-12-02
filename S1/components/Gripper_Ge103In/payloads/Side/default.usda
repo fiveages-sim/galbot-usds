@@ -1,0 +1,10 @@
+#usda 1.0
+(
+    defaultPrim = "Gripper_Ge103In"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def "Gripper_Ge103In"
+{
+}

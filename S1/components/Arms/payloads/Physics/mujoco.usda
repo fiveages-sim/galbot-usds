@@ -1,0 +1,584 @@
+#usda 1.0
+(
+    defaultPrim = "Arms"
+    metersPerUnit = 1
+    subLayers = [
+        @./physics.usda@
+    ]
+    upAxis = "Z"
+)
+
+over "PhysicsScene" (
+    prepend apiSchemas = ["MjcSceneAPI"]
+)
+{
+}
+
+over "Arms"
+{
+    over "joints"
+    {
+        over "left_joint1" (
+            prepend apiSchemas = ["MjcJointAPI"]
+            delete apiSchemas = ["PhysicsJointStateAPI:angular", "PhysicsDriveAPI:angular"]
+        )
+        {
+            float drive:angular:physics:damping = None
+            float drive:angular:physics:maxForce = None
+            float drive:angular:physics:stiffness = None
+            float drive:angular:physics:targetPosition = None
+            uniform token drive:angular:physics:type = None
+            uniform double mjc:armature = 0.01
+            uniform bool mjc:actuatorgravcomp = 1
+            uniform double mjc:damping = 1
+            uniform token mjc:actuatorfrclimited = "auto"
+            uniform double mjc:actuatorfrcrange:min = -108
+            uniform double mjc:actuatorfrcrange:max = 108
+        }
+
+        over "left_joint2" (
+            prepend apiSchemas = ["MjcJointAPI"]
+            delete apiSchemas = ["PhysicsJointStateAPI:angular", "PhysicsDriveAPI:angular"]
+        )
+        {
+            float drive:angular:physics:damping = None
+            float drive:angular:physics:maxForce = None
+            float drive:angular:physics:stiffness = None
+            float drive:angular:physics:targetPosition = None
+            uniform token drive:angular:physics:type = None
+            uniform double mjc:armature = 0.01
+            uniform bool mjc:actuatorgravcomp = 1
+            uniform double mjc:damping = 1
+            uniform token mjc:actuatorfrclimited = "auto"
+            uniform double mjc:actuatorfrcrange:min = -108
+            uniform double mjc:actuatorfrcrange:max = 108
+        }
+
+        over "left_joint3" (
+            prepend apiSchemas = ["MjcJointAPI"]
+            delete apiSchemas = ["PhysicsJointStateAPI:angular", "PhysicsDriveAPI:angular"]
+        )
+        {
+            float drive:angular:physics:damping = None
+            float drive:angular:physics:maxForce = None
+            float drive:angular:physics:stiffness = None
+            float drive:angular:physics:targetPosition = None
+            uniform token drive:angular:physics:type = None
+            uniform double mjc:armature = 0.01
+            uniform bool mjc:actuatorgravcomp = 1
+            uniform double mjc:damping = 1
+            uniform token mjc:actuatorfrclimited = "auto"
+            uniform double mjc:actuatorfrcrange:min = -66
+            uniform double mjc:actuatorfrcrange:max = 66
+        }
+
+        over "left_joint4" (
+            prepend apiSchemas = ["MjcJointAPI"]
+            delete apiSchemas = ["PhysicsJointStateAPI:angular", "PhysicsDriveAPI:angular"]
+        )
+        {
+            float drive:angular:physics:damping = None
+            float drive:angular:physics:maxForce = None
+            float drive:angular:physics:stiffness = None
+            float drive:angular:physics:targetPosition = None
+            uniform token drive:angular:physics:type = None
+            uniform double mjc:armature = 0.01
+            uniform bool mjc:actuatorgravcomp = 1
+            uniform double mjc:damping = 1
+            uniform token mjc:actuatorfrclimited = "auto"
+            uniform double mjc:actuatorfrcrange:min = -66
+            uniform double mjc:actuatorfrcrange:max = 66
+        }
+
+        over "left_joint5" (
+            prepend apiSchemas = ["MjcJointAPI"]
+            delete apiSchemas = ["PhysicsJointStateAPI:angular", "PhysicsDriveAPI:angular"]
+        )
+        {
+            float drive:angular:physics:damping = None
+            float drive:angular:physics:maxForce = None
+            float drive:angular:physics:stiffness = None
+            float drive:angular:physics:targetPosition = None
+            uniform token drive:angular:physics:type = None
+            uniform double mjc:armature = 0.01
+            uniform bool mjc:actuatorgravcomp = 1
+            uniform double mjc:damping = 1
+            uniform token mjc:actuatorfrclimited = "auto"
+            uniform double mjc:actuatorfrcrange:min = -20
+            uniform double mjc:actuatorfrcrange:max = 20
+        }
+
+        over "left_joint6" (
+            prepend apiSchemas = ["MjcJointAPI"]
+            delete apiSchemas = ["PhysicsJointStateAPI:angular", "PhysicsDriveAPI:angular"]
+        )
+        {
+            float drive:angular:physics:damping = None
+            float drive:angular:physics:maxForce = None
+            float drive:angular:physics:stiffness = None
+            float drive:angular:physics:targetPosition = None
+            uniform token drive:angular:physics:type = None
+            uniform double mjc:armature = 0.01
+            uniform bool mjc:actuatorgravcomp = 1
+            uniform double mjc:damping = 1
+            uniform token mjc:actuatorfrclimited = "auto"
+            uniform double mjc:actuatorfrcrange:min = -20
+            uniform double mjc:actuatorfrcrange:max = 20
+        }
+
+        over "left_joint7" (
+            prepend apiSchemas = ["MjcJointAPI"]
+            delete apiSchemas = ["PhysicsJointStateAPI:angular", "PhysicsDriveAPI:angular"]
+        )
+        {
+            float drive:angular:physics:damping = None
+            float drive:angular:physics:maxForce = None
+            float drive:angular:physics:stiffness = None
+            float drive:angular:physics:targetPosition = None
+            uniform token drive:angular:physics:type = None
+            uniform double mjc:armature = 0.01
+            uniform bool mjc:actuatorgravcomp = 1
+            uniform double mjc:damping = 1
+            uniform token mjc:actuatorfrclimited = "auto"
+            uniform double mjc:actuatorfrcrange:min = -20
+            uniform double mjc:actuatorfrcrange:max = 20
+        }
+
+        over "right_joint1" (
+            prepend apiSchemas = ["MjcJointAPI"]
+            delete apiSchemas = ["PhysicsJointStateAPI:angular", "PhysicsDriveAPI:angular"]
+        )
+        {
+            float drive:angular:physics:damping = None
+            float drive:angular:physics:maxForce = None
+            float drive:angular:physics:stiffness = None
+            float drive:angular:physics:targetPosition = None
+            uniform token drive:angular:physics:type = None
+            uniform double mjc:armature = 0.01
+            uniform bool mjc:actuatorgravcomp = 1
+            uniform double mjc:damping = 1
+            uniform token mjc:actuatorfrclimited = "auto"
+            uniform double mjc:actuatorfrcrange:min = -108
+            uniform double mjc:actuatorfrcrange:max = 108
+        }
+
+        over "right_joint2" (
+            prepend apiSchemas = ["MjcJointAPI"]
+            delete apiSchemas = ["PhysicsJointStateAPI:angular", "PhysicsDriveAPI:angular"]
+        )
+        {
+            float drive:angular:physics:damping = None
+            float drive:angular:physics:maxForce = None
+            float drive:angular:physics:stiffness = None
+            float drive:angular:physics:targetPosition = None
+            uniform token drive:angular:physics:type = None
+            uniform double mjc:armature = 0.01
+            uniform bool mjc:actuatorgravcomp = 1
+            uniform double mjc:damping = 1
+            uniform token mjc:actuatorfrclimited = "auto"
+            uniform double mjc:actuatorfrcrange:min = -108
+            uniform double mjc:actuatorfrcrange:max = 108
+        }
+
+        over "right_joint3" (
+            prepend apiSchemas = ["MjcJointAPI"]
+            delete apiSchemas = ["PhysicsJointStateAPI:angular", "PhysicsDriveAPI:angular"]
+        )
+        {
+            float drive:angular:physics:damping = None
+            float drive:angular:physics:maxForce = None
+            float drive:angular:physics:stiffness = None
+            float drive:angular:physics:targetPosition = None
+            uniform token drive:angular:physics:type = None
+            uniform double mjc:armature = 0.01
+            uniform bool mjc:actuatorgravcomp = 1
+            uniform double mjc:damping = 1
+            uniform token mjc:actuatorfrclimited = "auto"
+            uniform double mjc:actuatorfrcrange:min = -66
+            uniform double mjc:actuatorfrcrange:max = 66
+        }
+
+        over "right_joint4" (
+            prepend apiSchemas = ["MjcJointAPI"]
+            delete apiSchemas = ["PhysicsJointStateAPI:angular", "PhysicsDriveAPI:angular"]
+        )
+        {
+            float drive:angular:physics:damping = None
+            float drive:angular:physics:maxForce = None
+            float drive:angular:physics:stiffness = None
+            float drive:angular:physics:targetPosition = None
+            uniform token drive:angular:physics:type = None
+            uniform double mjc:armature = 0.01
+            uniform bool mjc:actuatorgravcomp = 1
+            uniform double mjc:damping = 1
+            uniform token mjc:actuatorfrclimited = "auto"
+            uniform double mjc:actuatorfrcrange:min = -66
+            uniform double mjc:actuatorfrcrange:max = 66
+        }
+
+        over "right_joint5" (
+            prepend apiSchemas = ["MjcJointAPI"]
+            delete apiSchemas = ["PhysicsJointStateAPI:angular", "PhysicsDriveAPI:angular"]
+        )
+        {
+            float drive:angular:physics:damping = None
+            float drive:angular:physics:maxForce = None
+            float drive:angular:physics:stiffness = None
+            float drive:angular:physics:targetPosition = None
+            uniform token drive:angular:physics:type = None
+            uniform double mjc:armature = 0.01
+            uniform bool mjc:actuatorgravcomp = 1
+            uniform double mjc:damping = 1
+            uniform token mjc:actuatorfrclimited = "auto"
+            uniform double mjc:actuatorfrcrange:min = -20
+            uniform double mjc:actuatorfrcrange:max = 20
+        }
+
+        over "right_joint6" (
+            prepend apiSchemas = ["MjcJointAPI"]
+            delete apiSchemas = ["PhysicsJointStateAPI:angular", "PhysicsDriveAPI:angular"]
+        )
+        {
+            float drive:angular:physics:damping = None
+            float drive:angular:physics:maxForce = None
+            float drive:angular:physics:stiffness = None
+            float drive:angular:physics:targetPosition = None
+            uniform token drive:angular:physics:type = None
+            uniform double mjc:armature = 0.01
+            uniform bool mjc:actuatorgravcomp = 1
+            uniform double mjc:damping = 1
+            uniform token mjc:actuatorfrclimited = "auto"
+            uniform double mjc:actuatorfrcrange:min = -20
+            uniform double mjc:actuatorfrcrange:max = 20
+        }
+
+        over "right_joint7" (
+            prepend apiSchemas = ["MjcJointAPI"]
+            delete apiSchemas = ["PhysicsJointStateAPI:angular", "PhysicsDriveAPI:angular"]
+        )
+        {
+            float drive:angular:physics:damping = None
+            float drive:angular:physics:maxForce = None
+            float drive:angular:physics:stiffness = None
+            float drive:angular:physics:targetPosition = None
+            uniform token drive:angular:physics:type = None
+            uniform double mjc:armature = 0.01
+            uniform bool mjc:actuatorgravcomp = 1
+            uniform double mjc:damping = 1
+            uniform token mjc:actuatorfrclimited = "auto"
+            uniform double mjc:actuatorfrcrange:min = -20
+            uniform double mjc:actuatorfrcrange:max = 20
+        }
+    }
+
+    over "root_joint" (
+        prepend apiSchemas = ["NewtonArticulationRootAPI"]
+    )
+    {
+    }
+
+    over "left_link1"
+    {
+        uniform float mjc:gravcomp = 1
+    }
+
+    over "left_link2"
+    {
+        uniform float mjc:gravcomp = 1
+    }
+
+    over "left_link3"
+    {
+        uniform float mjc:gravcomp = 1
+    }
+
+    over "left_link4"
+    {
+        uniform float mjc:gravcomp = 1
+    }
+
+    over "left_link5"
+    {
+        uniform float mjc:gravcomp = 1
+    }
+
+    over "left_link6"
+    {
+        uniform float mjc:gravcomp = 1
+    }
+
+    over "left_link7"
+    {
+        uniform float mjc:gravcomp = 1
+
+        over "left_end_effector_mount_link"
+        {
+            over "Gripper_Ge103In" (
+                variants = {
+                    string Physics = "mujoco"
+                }
+            )
+            {
+            }
+        }
+    }
+
+    over "right_link1"
+    {
+        uniform float mjc:gravcomp = 1
+    }
+
+    over "right_link2"
+    {
+        uniform float mjc:gravcomp = 1
+    }
+
+    over "right_link3"
+    {
+        uniform float mjc:gravcomp = 1
+    }
+
+    over "right_link4"
+    {
+        uniform float mjc:gravcomp = 1
+    }
+
+    over "right_link5"
+    {
+        uniform float mjc:gravcomp = 1
+    }
+
+    over "right_link6"
+    {
+        uniform float mjc:gravcomp = 1
+    }
+
+    over "right_link7"
+    {
+        uniform float mjc:gravcomp = 1
+
+        over "right_end_effector_mount_link"
+        {
+            over "Gripper_Ge103In" (
+                variants = {
+                    string Physics = "mujoco"
+                }
+            )
+            {
+            }
+        }
+    }
+
+    def Scope "actuators"
+    {
+        def MjcActuator "left_joint1"
+        {
+            uniform token mjc:gainType = "fixed"
+            uniform token mjc:biasType = "affine"
+            uniform double[] mjc:gainPrm = [800, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+            uniform double[] mjc:biasPrm = [0, -800, -50, 0, 0, 0, 0, 0, 0, 0]
+            uniform token mjc:forceLimited = "true"
+            uniform double mjc:forceRange:min = -108
+            uniform double mjc:forceRange:max = 108
+            uniform token mjc:ctrlLimited = "true"
+            uniform double mjc:ctrlRange:min = -170.00229
+            uniform double mjc:ctrlRange:max = 170.00229
+            rel mjc:target = </Arms/joints/left_joint1>
+        }
+
+        def MjcActuator "left_joint2"
+        {
+            uniform token mjc:gainType = "fixed"
+            uniform token mjc:biasType = "affine"
+            uniform double[] mjc:gainPrm = [800, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+            uniform double[] mjc:biasPrm = [0, -800, -50, 0, 0, 0, 0, 0, 0, 0]
+            uniform token mjc:forceLimited = "true"
+            uniform double mjc:forceRange:min = -108
+            uniform double mjc:forceRange:max = 108
+            uniform token mjc:ctrlLimited = "true"
+            uniform double mjc:ctrlRange:min = -114.99262
+            uniform double mjc:ctrlRange:max = 99.99832
+            rel mjc:target = </Arms/joints/left_joint2>
+        }
+
+        def MjcActuator "left_joint3"
+        {
+            uniform token mjc:gainType = "fixed"
+            uniform token mjc:biasType = "affine"
+            uniform double[] mjc:gainPrm = [800, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+            uniform double[] mjc:biasPrm = [0, -800, -50, 0, 0, 0, 0, 0, 0, 0]
+            uniform token mjc:forceLimited = "true"
+            uniform double mjc:forceRange:min = -66
+            uniform double mjc:forceRange:max = 66
+            uniform token mjc:ctrlLimited = "true"
+            uniform double mjc:ctrlRange:min = -168.99962
+            uniform double mjc:ctrlRange:max = 168.99962
+            rel mjc:target = </Arms/joints/left_joint3>
+        }
+
+        def MjcActuator "left_joint4"
+        {
+            uniform token mjc:gainType = "fixed"
+            uniform token mjc:biasType = "affine"
+            uniform double[] mjc:gainPrm = [800, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+            uniform double[] mjc:biasPrm = [0, -800, -50, 0, 0, 0, 0, 0, 0, 0]
+            uniform token mjc:forceLimited = "true"
+            uniform double mjc:forceRange:min = -66
+            uniform double mjc:forceRange:max = 66
+            uniform token mjc:ctrlLimited = "true"
+            uniform double mjc:ctrlRange:min = -110.00789
+            uniform double mjc:ctrlRange:max = 150.00035
+            rel mjc:target = </Arms/joints/left_joint4>
+        }
+
+        def MjcActuator "left_joint5"
+        {
+            uniform token mjc:gainType = "fixed"
+            uniform token mjc:biasType = "affine"
+            uniform double[] mjc:gainPrm = [800, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+            uniform double[] mjc:biasPrm = [0, -800, -50, 0, 0, 0, 0, 0, 0, 0]
+            uniform token mjc:forceLimited = "true"
+            uniform double mjc:forceRange:min = -20
+            uniform double mjc:forceRange:max = 20
+            uniform token mjc:ctrlLimited = "true"
+            uniform double mjc:ctrlRange:min = -168.99962
+            uniform double mjc:ctrlRange:max = 168.99962
+            rel mjc:target = </Arms/joints/left_joint5>
+        }
+
+        def MjcActuator "left_joint6"
+        {
+            uniform token mjc:gainType = "fixed"
+            uniform token mjc:biasType = "affine"
+            uniform double[] mjc:gainPrm = [800, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+            uniform double[] mjc:biasPrm = [0, -800, -50, 0, 0, 0, 0, 0, 0, 0]
+            uniform token mjc:forceLimited = "true"
+            uniform double mjc:forceRange:min = -20
+            uniform double mjc:forceRange:max = 20
+            uniform token mjc:ctrlLimited = "true"
+            uniform double mjc:ctrlRange:min = -45.000103
+            uniform double mjc:ctrlRange:max = 45.000103
+            rel mjc:target = </Arms/joints/left_joint6>
+        }
+
+        def MjcActuator "left_joint7"
+        {
+            uniform token mjc:gainType = "fixed"
+            uniform token mjc:biasType = "affine"
+            uniform double[] mjc:gainPrm = [800, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+            uniform double[] mjc:biasPrm = [0, -800, -50, 0, 0, 0, 0, 0, 0, 0]
+            uniform token mjc:forceLimited = "true"
+            uniform double mjc:forceRange:min = -20
+            uniform double mjc:forceRange:max = 20
+            uniform token mjc:ctrlLimited = "true"
+            uniform double mjc:ctrlRange:min = -90.997154
+            uniform double mjc:ctrlRange:max = 90.997154
+            rel mjc:target = </Arms/joints/left_joint7>
+        }
+
+        def MjcActuator "right_joint1"
+        {
+            uniform token mjc:gainType = "fixed"
+            uniform token mjc:biasType = "affine"
+            uniform double[] mjc:gainPrm = [800, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+            uniform double[] mjc:biasPrm = [0, -800, -50, 0, 0, 0, 0, 0, 0, 0]
+            uniform token mjc:forceLimited = "true"
+            uniform double mjc:forceRange:min = -108
+            uniform double mjc:forceRange:max = 108
+            uniform token mjc:ctrlLimited = "true"
+            uniform double mjc:ctrlRange:min = -170.00229
+            uniform double mjc:ctrlRange:max = 170.00229
+            rel mjc:target = </Arms/joints/right_joint1>
+        }
+
+        def MjcActuator "right_joint2"
+        {
+            uniform token mjc:gainType = "fixed"
+            uniform token mjc:biasType = "affine"
+            uniform double[] mjc:gainPrm = [800, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+            uniform double[] mjc:biasPrm = [0, -800, -50, 0, 0, 0, 0, 0, 0, 0]
+            uniform token mjc:forceLimited = "true"
+            uniform double mjc:forceRange:min = -108
+            uniform double mjc:forceRange:max = 108
+            uniform token mjc:ctrlLimited = "true"
+            uniform double mjc:ctrlRange:min = -99.99832
+            uniform double mjc:ctrlRange:max = 114.99262
+            rel mjc:target = </Arms/joints/right_joint2>
+        }
+
+        def MjcActuator "right_joint3"
+        {
+            uniform token mjc:gainType = "fixed"
+            uniform token mjc:biasType = "affine"
+            uniform double[] mjc:gainPrm = [800, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+            uniform double[] mjc:biasPrm = [0, -800, -50, 0, 0, 0, 0, 0, 0, 0]
+            uniform token mjc:forceLimited = "true"
+            uniform double mjc:forceRange:min = -66
+            uniform double mjc:forceRange:max = 66
+            uniform token mjc:ctrlLimited = "true"
+            uniform double mjc:ctrlRange:min = -168.99962
+            uniform double mjc:ctrlRange:max = 168.99962
+            rel mjc:target = </Arms/joints/right_joint3>
+        }
+
+        def MjcActuator "right_joint4"
+        {
+            uniform token mjc:gainType = "fixed"
+            uniform token mjc:biasType = "affine"
+            uniform double[] mjc:gainPrm = [800, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+            uniform double[] mjc:biasPrm = [0, -800, -50, 0, 0, 0, 0, 0, 0, 0]
+            uniform token mjc:forceLimited = "true"
+            uniform double mjc:forceRange:min = -66
+            uniform double mjc:forceRange:max = 66
+            uniform token mjc:ctrlLimited = "true"
+            uniform double mjc:ctrlRange:min = -150.00035
+            uniform double mjc:ctrlRange:max = 110.00216
+            rel mjc:target = </Arms/joints/right_joint4>
+        }
+
+        def MjcActuator "right_joint5"
+        {
+            uniform token mjc:gainType = "fixed"
+            uniform token mjc:biasType = "affine"
+            uniform double[] mjc:gainPrm = [800, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+            uniform double[] mjc:biasPrm = [0, -800, -50, 0, 0, 0, 0, 0, 0, 0]
+            uniform token mjc:forceLimited = "true"
+            uniform double mjc:forceRange:min = -20
+            uniform double mjc:forceRange:max = 20
+            uniform token mjc:ctrlLimited = "true"
+            uniform double mjc:ctrlRange:min = -168.99962
+            uniform double mjc:ctrlRange:max = 168.99962
+            rel mjc:target = </Arms/joints/right_joint5>
+        }
+
+        def MjcActuator "right_joint6"
+        {
+            uniform token mjc:gainType = "fixed"
+            uniform token mjc:biasType = "affine"
+            uniform double[] mjc:gainPrm = [800, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+            uniform double[] mjc:biasPrm = [0, -800, -50, 0, 0, 0, 0, 0, 0, 0]
+            uniform token mjc:forceLimited = "true"
+            uniform double mjc:forceRange:min = -20
+            uniform double mjc:forceRange:max = 20
+            uniform token mjc:ctrlLimited = "true"
+            uniform double mjc:ctrlRange:min = -45.000103
+            uniform double mjc:ctrlRange:max = 45.000103
+            rel mjc:target = </Arms/joints/right_joint6>
+        }
+
+        def MjcActuator "right_joint7"
+        {
+            uniform token mjc:gainType = "fixed"
+            uniform token mjc:biasType = "affine"
+            uniform double[] mjc:gainPrm = [800, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+            uniform double[] mjc:biasPrm = [0, -800, -50, 0, 0, 0, 0, 0, 0, 0]
+            uniform token mjc:forceLimited = "true"
+            uniform double mjc:forceRange:min = -20
+            uniform double mjc:forceRange:max = 20
+            uniform token mjc:ctrlLimited = "true"
+            uniform double mjc:ctrlRange:min = -90.997154
+            uniform double mjc:ctrlRange:max = 90.997154
+            rel mjc:target = </Arms/joints/right_joint7>
+        }
+    }
+}

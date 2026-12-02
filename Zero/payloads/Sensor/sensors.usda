@@ -3,6 +3,15 @@
     defaultPrim = "Galbot_Zero"
     metersPerUnit = 1
     upAxis = "Z"
+    doc = """Head Isaac camera plus the chassis lidar.
+
+Wrist D415 meshes and their Isaac cameras already live in the RM75 ee_f kit
+(link7/ee/ee_f/flange_basic/galbot_f/d415), at the description pose
+xyz=(0.105201, 0, 0.023457), rpy=(0, 0, 90 deg). This variant does not mount
+a second copy. The shared kit names both cameras Camera; this layer deactivates
+that prim and authors left_hand_camera / right_hand_camera with the same optics.
+The optical_frame xform is unchanged. Sensor=none deactivates those d415 prims.
+"""
 )
 
 def Xform "Galbot_Zero"
@@ -13,5 +22,118 @@ def Xform "Galbot_Zero"
         }
     )
     {
+    }
+
+    # head_camera_optical_frame is the ROS optical frame (+Z forward, +Y down).
+    # quat (0, 1, 0, 0) is Rx(180): USD camera looks down -Z with +Y up.
+    over "head_pitch_link"
+    {
+        over "head_camera_optical_frame"
+        {
+            def Camera "head_camera"
+            {
+                float2 clippingRange = (0.05, 30)
+                float focalLength = 18.147562
+                float focusDistance = 1
+                float horizontalAperture = 24.94495
+                float verticalAperture = 13.93239
+                token projection = "perspective"
+                quatd xformOp:orient = (0, 1, 0, 0)
+                double3 xformOp:scale = (1, 1, 1)
+                double3 xformOp:translate = (0, 0, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+            }
+        }
+    }
+
+    # Shared d415.usd authors optical_frame/Camera. Deactivate it and author the
+    # side name in place. Local xform stays identity; optical_frame already holds
+    # the optical rotation. Intrinsics match robots/sensors/realsense/d415.usd.
+    over "RM75_Left"
+    {
+        over "link7"
+        {
+            over "ee"
+            {
+                over "ee_f"
+                {
+                    over "flange_basic"
+                    {
+                        over "galbot_f"
+                        {
+                            over "d415"
+                            {
+                                over "optical_frame"
+                                {
+                                    over "Camera" (
+                                        active = false
+                                    )
+                                    {
+                                    }
+
+                                    def Camera "left_hand_camera"
+                                    {
+                                        float2 clippingRange = (0.05, 10)
+                                        float focalLength = 18.147562
+                                        float focusDistance = 0.4
+                                        float horizontalAperture = 24.94495
+                                        float verticalAperture = 13.93239
+                                        token projection = "perspective"
+                                        quatd xformOp:orient = (1, 0, 0, 0)
+                                        double3 xformOp:scale = (1, 1, 1)
+                                        double3 xformOp:translate = (0, 0, 0)
+                                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    over "RM75_Right"
+    {
+        over "link7"
+        {
+            over "ee"
+            {
+                over "ee_f"
+                {
+                    over "flange_basic"
+                    {
+                        over "galbot_f"
+                        {
+                            over "d415"
+                            {
+                                over "optical_frame"
+                                {
+                                    over "Camera" (
+                                        active = false
+                                    )
+                                    {
+                                    }
+
+                                    def Camera "right_hand_camera"
+                                    {
+                                        float2 clippingRange = (0.05, 10)
+                                        float focalLength = 18.147562
+                                        float focusDistance = 0.4
+                                        float horizontalAperture = 24.94495
+                                        float verticalAperture = 13.93239
+                                        token projection = "perspective"
+                                        quatd xformOp:orient = (1, 0, 0, 0)
+                                        double3 xformOp:scale = (1, 1, 1)
+                                        double3 xformOp:translate = (0, 0, 0)
+                                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
     }
 }

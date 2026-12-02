@@ -1,0 +1,48 @@
+#usda 1.0
+(
+    customLayerData = {
+        dictionary cameraSettings = {
+            dictionary Front = {
+                double3 position = (5, 0, 0)
+                double radius = 5
+            }
+            dictionary Perspective = {
+                double3 position = (1.8062746182576825, 2.1494246154330496, 2.3573372233154326)
+                double3 target = (-0.558658422188246, -0.77515157904342, -0.6351965576165544)
+            }
+            dictionary Right = {
+                double3 position = (0, -5, 0)
+                double radius = 5
+            }
+            dictionary Top = {
+                double3 position = (0, 0, 5)
+                double radius = 5
+            }
+            string boundCamera = "/OmniverseKit_Persp"
+        }
+        dictionary metricsAssembler = {
+            dictionary "/Galbot_S1/base_link/column_base_link/column_lidar/mid360" = {
+            }
+            dictionary "/Galbot_S1/head_link2/head_end_effector_mount_link/head_lidar/mid360" = {
+            }
+            int version = 1
+        }
+        dictionary omni_layer = {
+            string authoring_layer = "./Galbot_S1.usd"
+            dictionary locked = {
+            }
+            dictionary muteness = {
+            }
+        }
+        dictionary renderSettings = {
+        }
+    }
+    defaultPrim = "Galbot_S1"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def "Galbot_S1"
+{
+}
+
