@@ -1,0 +1,206 @@
+#usda 1.0
+(
+    defaultPrim = "Chassis"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def "Chassis"
+{
+    def "Graphs"
+    {
+        def OmniGraph "holonomic_controller"
+        {
+            token evaluationMode = "Automatic"
+            token evaluator:type = "execution"
+            token fabricCacheBacking = "StageWithoutHistory"
+            int2 fileFormatVersion = (1, 9)
+            token pipelineStage = "pipelineStageSimulation"
+
+            def OmniGraphNode "OnPlaybackTick"
+            {
+                token node:type = "omni.graph.action.OnPlaybackTick"
+                int node:typeVersion = 2
+                custom double outputs:deltaSeconds
+                custom double outputs:frame
+                custom uint outputs:tick (
+                    customData = {
+                        bool isExecution = 1
+                    }
+                )
+                custom double outputs:time
+            }
+
+            def OmniGraphNode "Context"
+            {
+                custom uchar inputs:domain_id
+                custom bool inputs:useDomainIDEnvVar
+                token node:type = "isaacsim.ros2.bridge.ROS2Context"
+                int node:typeVersion = 2
+                custom uint64 outputs:context
+            }
+
+            def OmniGraphNode "ros2_subscribe_twist"
+            {
+                custom uint64 inputs:context
+                prepend uint64 inputs:context.connect = </Chassis/Graphs/holonomic_controller/Context.outputs:context>
+                custom uint inputs:execIn (
+                    customData = {
+                        bool isExecution = 1
+                    }
+                )
+                prepend uint inputs:execIn.connect = </Chassis/Graphs/holonomic_controller/OnPlaybackTick.outputs:tick>
+                custom string inputs:nodeNamespace = ""
+                custom string inputs:qosProfile
+                custom uint64 inputs:queueSize
+                custom string inputs:topicName = "cmd_vel"
+                token node:type = "isaacsim.ros2.bridge.ROS2SubscribeTwist"
+                int node:typeVersion = 1
+                custom vector3d outputs:angularVelocity
+                custom uint outputs:execOut (
+                    customData = {
+                        bool isExecution = 1
+                    }
+                )
+                custom vector3d outputs:linearVelocity
+            }
+
+            def OmniGraphNode "scale_to_from_stage_units"
+            {
+                custom token inputs:conversion = "Convert to meters" (
+                    allowedTokens = ["Convert to stage units", "Convert to meters"]
+                )
+                custom vector3d inputs:value
+                prepend vector3d inputs:value.connect = </Chassis/Graphs/holonomic_controller/ros2_subscribe_twist.outputs:linearVelocity>
+                token node:type = "isaacsim.core.nodes.OgnIsaacScaleToFromStageUnit"
+                int node:typeVersion = 1
+                custom vector3d outputs:result
+            }
+
+            def OmniGraphNode "break_linear"
+            {
+                custom vector3d inputs:tuple
+                prepend vector3d inputs:tuple.connect = </Chassis/Graphs/holonomic_controller/scale_to_from_stage_units.outputs:result>
+                token node:type = "omni.graph.nodes.BreakVector3"
+                int node:typeVersion = 1
+                custom double outputs:x
+                custom double outputs:y
+                custom double outputs:z
+            }
+
+            def OmniGraphNode "break_angular"
+            {
+                custom vector3d inputs:tuple
+                prepend vector3d inputs:tuple.connect = </Chassis/Graphs/holonomic_controller/ros2_subscribe_twist.outputs:angularVelocity>
+                token node:type = "omni.graph.nodes.BreakVector3"
+                int node:typeVersion = 1
+                custom double outputs:x
+                custom double outputs:y
+                custom double outputs:z
+            }
+
+            def OmniGraphNode "make_velocity"
+            {
+                custom double inputs:x
+                prepend double inputs:x.connect = </Chassis/Graphs/holonomic_controller/break_linear.outputs:x>
+                custom double inputs:y
+                prepend double inputs:y.connect = </Chassis/Graphs/holonomic_controller/break_linear.outputs:y>
+                custom double inputs:z
+                prepend double inputs:z.connect = </Chassis/Graphs/holonomic_controller/break_angular.outputs:z>
+                token node:type = "omni.graph.nodes.MakeVector3"
+                int node:typeVersion = 1
+                custom double3 outputs:tuple
+            }
+
+            def OmniGraphNode "usd_setup_holonomic_robot"
+            {
+                custom rel inputs:comPrim = </Chassis/base_link> (
+                    customData = {
+                        dictionary omni = {
+                            dictionary graph = {
+                                string relType = "target"
+                            }
+                        }
+                    }
+                )
+                custom rel inputs:robotPrim = </Chassis> (
+                    customData = {
+                        dictionary omni = {
+                            dictionary graph = {
+                                string relType = "target"
+                            }
+                        }
+                    }
+                )
+                custom bool inputs:usePath = 0
+                token node:type = "isaacsim.robot.wheeled_robots.HolonomicRobotUsdSetup"
+                int node:typeVersion = 1
+                custom double[] outputs:mecanumAngles
+                custom double3 outputs:upAxis
+                custom double3 outputs:wheelAxis
+                custom token[] outputs:wheelDofNames
+                custom double4[] outputs:wheelOrientations
+                custom double3[] outputs:wheelPositions
+                custom double[] outputs:wheelRadius
+            }
+
+            def OmniGraphNode "holonomic_controller_node"
+            {
+                custom double inputs:angularGain = 0.25
+                custom uint inputs:execIn (
+                    customData = {
+                        bool isExecution = 1
+                    }
+                )
+                prepend uint inputs:execIn.connect = </Chassis/Graphs/holonomic_controller/OnPlaybackTick.outputs:tick>
+                custom double3 inputs:inputVelocity
+                prepend double3 inputs:inputVelocity.connect = </Chassis/Graphs/holonomic_controller/make_velocity.outputs:tuple>
+                custom double inputs:linearGain = 2
+                custom double[] inputs:mecanumAngles
+                prepend double[] inputs:mecanumAngles.connect = </Chassis/Graphs/holonomic_controller/usd_setup_holonomic_robot.outputs:mecanumAngles>
+                custom double3 inputs:upAxis
+                prepend double3 inputs:upAxis.connect = </Chassis/Graphs/holonomic_controller/usd_setup_holonomic_robot.outputs:upAxis>
+                custom double3 inputs:wheelAxis
+                prepend double3 inputs:wheelAxis.connect = </Chassis/Graphs/holonomic_controller/usd_setup_holonomic_robot.outputs:wheelAxis>
+                custom double4[] inputs:wheelOrientations
+                prepend double4[] inputs:wheelOrientations.connect = </Chassis/Graphs/holonomic_controller/usd_setup_holonomic_robot.outputs:wheelOrientations>
+                custom double3[] inputs:wheelPositions
+                prepend double3[] inputs:wheelPositions.connect = </Chassis/Graphs/holonomic_controller/usd_setup_holonomic_robot.outputs:wheelPositions>
+                custom double[] inputs:wheelRadius
+                prepend double[] inputs:wheelRadius.connect = </Chassis/Graphs/holonomic_controller/usd_setup_holonomic_robot.outputs:wheelRadius>
+                token node:type = "isaacsim.robot.wheeled_robots.HolonomicController"
+                int node:typeVersion = 2
+                custom double[] outputs:jointVelocityCommand
+            }
+
+            def OmniGraphNode "articulation_controller"
+            {
+                custom double[] inputs:effortCommand
+                custom uint inputs:execIn (
+                    customData = {
+                        bool isExecution = 1
+                    }
+                )
+                prepend uint inputs:execIn.connect = </Chassis/Graphs/holonomic_controller/OnPlaybackTick.outputs:tick>
+                custom int[] inputs:jointIndices
+                custom token[] inputs:jointNames
+                prepend token[] inputs:jointNames.connect = </Chassis/Graphs/holonomic_controller/usd_setup_holonomic_robot.outputs:wheelDofNames>
+                custom double[] inputs:positionCommand
+                custom string inputs:robotPath
+                custom rel inputs:targetPrim = </Chassis> (
+                    customData = {
+                        dictionary omni = {
+                            dictionary graph = {
+                                string relType = "target"
+                            }
+                        }
+                    }
+                )
+                custom double[] inputs:velocityCommand
+                prepend double[] inputs:velocityCommand.connect = </Chassis/Graphs/holonomic_controller/holonomic_controller_node.outputs:jointVelocityCommand>
+                token node:type = "isaacsim.core.nodes.IsaacArticulationController"
+                int node:typeVersion = 1
+            }
+        }
+    }
+}

@@ -1,0 +1,172 @@
+#usda 1.0
+(
+    customLayerData = {
+        dictionary cameraSettings = {
+            dictionary Front = {
+                double3 position = (5, 0, 0)
+                double radius = 5
+            }
+            dictionary Perspective = {
+                double3 position = (1.2663492282889661, 1.3203558204363235, 0.44679193252446686)
+                double3 target = (-2.2134934355095774, -2.5999486565159646, 1.7377841706766444)
+            }
+            dictionary Right = {
+                double3 position = (0, -5, 0)
+                double radius = 5
+            }
+            dictionary Top = {
+                double3 position = (0, 0, 5)
+                double radius = 5
+            }
+            string boundCamera = "/OmniverseKit_Persp"
+        }
+        dictionary omni_layer = {
+            string authoring_layer = "./Galbot_G1.usd"
+            dictionary locked = {
+            }
+            dictionary muteness = {
+            }
+        }
+        dictionary renderSettings = {
+        }
+    }
+    defaultPrim = "Galbot_G1"
+    endTimeCode = 0
+    metersPerUnit = 1
+    startTimeCode = -1
+    subLayers = [
+        @./physics.usda@
+    ]
+    upAxis = "Z"
+)
+
+over "PhysicsScene" (
+    prepend apiSchemas = ["MjcSceneAPI"]
+)
+{
+}
+
+over "Galbot_G1" (
+    prepend apiSchemas = ["NewtonArticulationRootAPI"]
+)
+{
+    bool newton:selfCollisionEnabled = 0
+
+    over "omni_chassis_leg_mount_link"
+    {
+        uniform float mjc:gravcomp = 1
+    }
+
+    over "leg_link5"
+    {
+        uniform float mjc:gravcomp = 1
+
+        over "leg_end_effector_mount_link"
+        {
+            over "torso_base_link"
+            {
+                over "Arms" (
+                    variants = {
+                        string Physics = "mujoco"
+                    }
+                )
+                {
+                }
+
+                over "Head" (
+                    variants = {
+                        string Physics = "mujoco"
+                    }
+                )
+                {
+                }
+            }
+        }
+    }
+
+    over "Chassis" (
+        variants = {
+            string Physics = "mujoco"
+        }
+    )
+    {
+    }
+
+    over "joints"
+    {
+        over "body_joint1" (
+            prepend apiSchemas = ["MjcJointAPI"]
+            delete apiSchemas = ["PhysicsJointStateAPI:angular", "PhysicsDriveAPI:angular"]
+        )
+        {
+            float drive:angular:physics:damping = None
+            float drive:angular:physics:maxForce = None
+            float drive:angular:physics:stiffness = None
+            float drive:angular:physics:targetPosition = None
+            uniform token drive:angular:physics:type = None
+            uniform bool mjc:actuatorgravcomp = 1
+            uniform double mjc:armature = 0.01
+            uniform double mjc:damping = 1
+        }
+
+        over "body_joint2" (
+            prepend apiSchemas = ["MjcJointAPI"]
+            delete apiSchemas = ["PhysicsJointStateAPI:angular", "PhysicsDriveAPI:angular"]
+        )
+        {
+            float drive:angular:physics:damping = None
+            float drive:angular:physics:maxForce = None
+            float drive:angular:physics:stiffness = None
+            float drive:angular:physics:targetPosition = None
+            uniform token drive:angular:physics:type = None
+            uniform bool mjc:actuatorgravcomp = 1
+            uniform double mjc:armature = 0.01
+            uniform double mjc:damping = 1
+        }
+
+        over "body_joint3" (
+            prepend apiSchemas = ["MjcJointAPI"]
+            delete apiSchemas = ["PhysicsJointStateAPI:angular", "PhysicsDriveAPI:angular"]
+        )
+        {
+            float drive:angular:physics:damping = None
+            float drive:angular:physics:maxForce = None
+            float drive:angular:physics:stiffness = None
+            float drive:angular:physics:targetPosition = None
+            uniform token drive:angular:physics:type = None
+            uniform bool mjc:actuatorgravcomp = 1
+            uniform double mjc:armature = 0.01
+            uniform double mjc:damping = 1
+        }
+
+        over "body_joint4" (
+            prepend apiSchemas = ["MjcJointAPI"]
+            delete apiSchemas = ["PhysicsJointStateAPI:angular", "PhysicsDriveAPI:angular"]
+        )
+        {
+            float drive:angular:physics:damping = None
+            float drive:angular:physics:maxForce = None
+            float drive:angular:physics:stiffness = None
+            float drive:angular:physics:targetPosition = None
+            uniform token drive:angular:physics:type = None
+            uniform bool mjc:actuatorgravcomp = 1
+            uniform double mjc:armature = 0.01
+            uniform double mjc:damping = 1
+        }
+
+        over "body_joint5" (
+            prepend apiSchemas = ["MjcJointAPI"]
+            delete apiSchemas = ["PhysicsJointStateAPI:angular", "PhysicsDriveAPI:angular"]
+        )
+        {
+            float drive:angular:physics:damping = None
+            float drive:angular:physics:maxForce = None
+            float drive:angular:physics:stiffness = None
+            float drive:angular:physics:targetPosition = None
+            uniform token drive:angular:physics:type = None
+            uniform bool mjc:actuatorgravcomp = 1
+            uniform double mjc:armature = 0.01
+            uniform double mjc:damping = 1
+        }
+    }
+}

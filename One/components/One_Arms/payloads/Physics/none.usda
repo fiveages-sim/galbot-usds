@@ -1,0 +1,48 @@
+#usda 1.0
+(
+    customLayerData = {
+        dictionary cameraSettings = {
+            dictionary Front = {
+                double3 position = (5, 0, 0)
+                double radius = 5
+            }
+            dictionary Perspective = {
+                double3 position = (0.672652559004274, -1.0059705467538183, 0.39353206343168146)
+                double3 target = (0.12827304039206067, -1.0950523540937385, 0.04986945285462263)
+            }
+            dictionary Right = {
+                double3 position = (0, -5, 0)
+                double radius = 5
+            }
+            dictionary Top = {
+                double3 position = (0, 0, 5)
+                double radius = 5
+            }
+            string boundCamera = "/OmniverseKit_Persp"
+        }
+        dictionary metricsAssembler = {
+            dictionary "/Galbot_One_Arms/left_link7/left_flange_link/left_camera_link/d415" = {
+            }
+            dictionary "/Galbot_One_Arms/right_link7/right_flange_link/right_camera_link/d415" = {
+            }
+            int version = 1
+        }
+        dictionary omni_layer = {
+            string authoring_layer = "./Galbot_One_Arms.usd"
+            dictionary locked = {
+            }
+            dictionary muteness = {
+            }
+        }
+        dictionary renderSettings = {
+        }
+    }
+    defaultPrim = "Galbot_One_Arms"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def "Galbot_One_Arms"
+{
+}
+

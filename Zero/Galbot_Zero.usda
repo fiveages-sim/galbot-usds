@@ -148,6 +148,17 @@ def Xform "Galbot_Zero" (
             {
             }
         }
+        "fiveages" (
+            prepend payload = @./payloads/ROS/fiveages.usda@
+        ) {
+            over "chassis" (
+                variants = {
+                    string ROS = "full"
+                }
+            )
+            {
+            }
+        }
     }
     variantSet "Robot" = {
         "none" (

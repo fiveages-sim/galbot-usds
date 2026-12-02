@@ -1,0 +1,306 @@
+#usda 1.0
+(
+    customLayerData = {
+        dictionary cameraSettings = {
+            dictionary Front = {
+                double3 position = (5, 0, 0)
+                double radius = 5
+            }
+            dictionary Perspective = {
+                double3 position = (1.6145001957401839, 1.0662138963671641, 0.8446779671202711)
+                double3 target = (-5.255254819253548, -2.6348691624626053, -1.3956623058725561)
+            }
+            dictionary Right = {
+                double3 position = (0, -5, 0)
+                double radius = 5
+            }
+            dictionary Top = {
+                double3 position = (0, 0, 5)
+                double radius = 5
+            }
+            string boundCamera = "/OmniverseKit_Persp"
+        }
+        dictionary omni_layer = {
+            string authoring_layer = "./Galbot_One.usda"
+            dictionary locked = {
+            }
+            dictionary muteness = {
+            }
+        }
+        dictionary renderSettings = {
+        }
+    }
+    defaultPrim = "Galbot_One"
+    endTimeCode = 0
+    metersPerUnit = 1
+    startTimeCode = -1
+    upAxis = "Z"
+)
+
+over "Galbot_One" (
+    prepend apiSchemas = ["PhysicsArticulationRootAPI"]
+)
+{
+    over "base_link" (
+        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+    )
+    {
+        vector3f physics:angularVelocity = (0, 0, 0)
+        point3f physics:centerOfMass = (0.0027247998, 0.050137002, -0.094364)
+        float3 physics:diagonalInertia = (0.0043255505, 0.0021648875, 0.0046160603)
+        float physics:mass = 0.91885
+        quatf physics:principalAxes = (0.96458215, -0.2622558, 0.006068028, -0.027683202)
+        rel physics:simulationOwner
+        vector3f physics:velocity = (0, 0, 0)
+    }
+
+    over "leg_link1" (
+        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+    )
+    {
+        vector3f physics:angularVelocity = (0, 0, 0)
+        point3f physics:centerOfMass = (0.23294, -0.0052987, 0.0039698)
+        float3 physics:diagonalInertia = (0.019072484, 0.16145998, 0.15825951)
+        float physics:mass = 4.7692
+        quatf physics:principalAxes = (0.9999403, -0.010132941, 0.0011868485, 0.0039153)
+        rel physics:simulationOwner
+        vector3f physics:velocity = (0, 0, 0)
+    }
+
+    over "joints"
+    {
+        def PhysicsRevoluteJoint "head_joint1" (
+            prepend apiSchemas = ["PhysicsJointStateAPI:angular", "PhysicsDriveAPI:angular"]
+        )
+        {
+            float drive:angular:physics:damping = 60000
+            float drive:angular:physics:maxForce = 4
+            float drive:angular:physics:stiffness = 600000
+            float drive:angular:physics:targetPosition = 0
+            uniform token drive:angular:physics:type = "force"
+            uniform token physics:axis = "Z"
+            custom rel physics:body0
+            append rel physics:body0 = </Galbot_One/leg_link4>
+            custom rel physics:body1
+            append rel physics:body1 = </Galbot_One/head_link1>
+            float physics:breakForce = 3.4028235e38
+            float physics:breakTorque = 3.4028235e38
+            float physics:JointEquivalentInertia = 0.009068685
+            point3f physics:localPos0 = (-0.0081669, 0.00005, 0.58394)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (1, 0, 0, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+            float physics:lowerLimit = -90
+            float physics:upperLimit = 90
+            float state:angular:physics:position = 0
+            float state:angular:physics:velocity = 0
+        }
+
+        def PhysicsRevoluteJoint "head_joint2" (
+            prepend apiSchemas = ["PhysicsJointStateAPI:angular", "PhysicsDriveAPI:angular"]
+        )
+        {
+            float drive:angular:physics:damping = 60000
+            float drive:angular:physics:maxForce = 4
+            float drive:angular:physics:stiffness = 600000
+            float drive:angular:physics:targetPosition = 0
+            uniform token drive:angular:physics:type = "force"
+            uniform token physics:axis = "Z"
+            custom rel physics:body0
+            append rel physics:body0 = </Galbot_One/head_link1>
+            custom rel physics:body1
+            append rel physics:body1 = </Galbot_One/head_link2>
+            float physics:breakForce = 3.4028235e38
+            float physics:breakTorque = 3.4028235e38
+            float physics:JointEquivalentInertia = 0.0032708922
+            point3f physics:localPos0 = (0, 0, 0)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (0.70710677, -0.70710677, 0, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+            float physics:lowerLimit = -21
+            float physics:upperLimit = 21
+            float state:angular:physics:position = 0
+            float state:angular:physics:velocity = 0
+        }
+
+        def PhysicsRevoluteJoint "body_joint1" (
+            prepend apiSchemas = ["PhysicsJointStateAPI:angular", "PhysicsDriveAPI:angular"]
+        )
+        {
+            float drive:angular:physics:damping = 60000
+            float drive:angular:physics:maxForce = 5000
+            float drive:angular:physics:stiffness = 600000
+            float drive:angular:physics:targetPosition = 0
+            uniform token drive:angular:physics:type = "force"
+            uniform token physics:axis = "Z"
+            custom rel physics:body0
+            append rel physics:body0 = </Galbot_One/base_link>
+            custom rel physics:body1
+            append rel physics:body1 = </Galbot_One/leg_link1>
+            float physics:breakForce = 3.4028235e38
+            float physics:breakTorque = 3.4028235e38
+            float physics:JointEquivalentInertia = 0.019081915
+            point3f physics:localPos0 = (0, 0.08699999, 5.185604e-9)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (0.13528578, -0.13528578, -0.6940444, -0.69404453)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+            float physics:lowerLimit = 0
+            float physics:upperLimit = 57
+            float state:angular:physics:position = 0
+            float state:angular:physics:velocity = 0
+        }
+
+        def PhysicsRevoluteJoint "body_joint2" (
+            prepend apiSchemas = ["PhysicsJointStateAPI:angular", "PhysicsDriveAPI:angular"]
+        )
+        {
+            float drive:angular:physics:damping = 60000
+            float drive:angular:physics:maxForce = 5000
+            float drive:angular:physics:stiffness = 600000
+            float drive:angular:physics:targetPosition = 0
+            uniform token drive:angular:physics:type = "force"
+            uniform token physics:axis = "Z"
+            custom rel physics:body0
+            append rel physics:body0 = </Galbot_One/leg_link1>
+            custom rel physics:body1
+            append rel physics:body1 = </Galbot_One/leg_link2>
+            float physics:breakForce = 3.4028235e38
+            float physics:breakTorque = 3.4028235e38
+            float physics:JointEquivalentInertia = 0.53650796
+            point3f physics:localPos0 = (0.45, 0, 0)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (-8.362993e-9, -0.19132298, -0.98152715, -4.2903913e-8)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+            float physics:lowerLimit = 0
+            float physics:upperLimit = 180
+            float state:angular:physics:position = 0
+            float state:angular:physics:velocity = 0
+        }
+
+        def PhysicsRevoluteJoint "body_joint3" (
+            prepend apiSchemas = ["PhysicsJointStateAPI:angular", "PhysicsDriveAPI:angular"]
+        )
+        {
+            float drive:angular:physics:damping = 60000
+            float drive:angular:physics:maxForce = 5000
+            float drive:angular:physics:stiffness = 600000
+            float drive:angular:physics:targetPosition = 0
+            uniform token drive:angular:physics:type = "force"
+            uniform token physics:axis = "Z"
+            custom rel physics:body0
+            append rel physics:body0 = </Galbot_One/leg_link2>
+            custom rel physics:body1
+            append rel physics:body1 = </Galbot_One/leg_link3>
+            float physics:breakForce = 3.4028235e38
+            float physics:breakTorque = 3.4028235e38
+            float physics:JointEquivalentInertia = 0.662738
+            point3f physics:localPos0 = (0.39, 0, 0)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (1.9106855e-15, 4.371139e-8, 1, 4.371139e-8)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+            float physics:lowerLimit = 0
+            float physics:upperLimit = 135
+            float state:angular:physics:position = 0
+            float state:angular:physics:velocity = 0
+        }
+
+        def PhysicsRevoluteJoint "body_joint4" (
+            prepend apiSchemas = ["PhysicsJointStateAPI:angular", "PhysicsDriveAPI:angular"]
+        )
+        {
+            float drive:angular:physics:damping = 60000
+            float drive:angular:physics:maxForce = 5000
+            float drive:angular:physics:stiffness = 600000
+            float drive:angular:physics:targetPosition = 0
+            uniform token drive:angular:physics:type = "force"
+            uniform token physics:axis = "Z"
+            custom rel physics:body0
+            append rel physics:body0 = </Galbot_One/leg_link3>
+            custom rel physics:body1
+            append rel physics:body1 = </Galbot_One/leg_link4>
+            float physics:breakForce = 3.4028235e38
+            float physics:breakTorque = 3.4028235e38
+            float physics:JointEquivalentInertia = 0.44997305
+            point3f physics:localPos0 = (0, 0, 0)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (-3.090862e-8, -3.090862e-8, -0.70710677, -0.70710677)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+            float physics:lowerLimit = -90
+            float physics:upperLimit = 90
+            float state:angular:physics:position = 0
+            float state:angular:physics:velocity = 0
+        }
+    }
+
+    over "leg_link2" (
+        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+    )
+    {
+        vector3f physics:angularVelocity = (0, 0, 0)
+        point3f physics:centerOfMass = (0.19637, 0.0000024915, 0.0034234)
+        float3 physics:diagonalInertia = (0.0054461868, 0.066819, 0.071791016)
+        float physics:mass = 3.6233
+        quatf physics:principalAxes = (1, -0.000005364264, -0.00022316001, 0.000017461556)
+        rel physics:simulationOwner
+        vector3f physics:velocity = (0, 0, 0)
+    }
+
+    over "leg_link3" (
+        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+    )
+    {
+        vector3f physics:angularVelocity = (0, 0, 0)
+        point3f physics:centerOfMass = (-0.000011016, 0.012237, 0.0042074)
+        float3 physics:diagonalInertia = (0.0067450013, 0.006632795, 0.007397103)
+        float physics:mass = 1.7624
+        quatf physics:principalAxes = (0.998206, -0.059824556, 0.0004914461, -0.0023497299)
+        rel physics:simulationOwner
+        vector3f physics:velocity = (0, 0, 0)
+    }
+
+    over "leg_link4" (
+        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+    )
+    {
+        vector3f physics:angularVelocity = (0, 0, 0)
+        point3f physics:centerOfMass = (0.0048007527, -0.00864993, 0.1554821)
+        float3 physics:diagonalInertia = (0.16046719, 0.14977159, 0.017330915)
+        float physics:mass = 3.51524
+        quatf physics:principalAxes = (0.99993885, 0.0012593586, -0.010938826, 0.0011019319)
+        rel physics:simulationOwner
+        vector3f physics:velocity = (0, 0, 0)
+    }
+
+    over "head_link1" (
+        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+    )
+    {
+        vector3f physics:angularVelocity = (0, 0, 0)
+        point3f physics:centerOfMass = (0, 0.020487, -0.038531)
+        float3 physics:diagonalInertia = (0.000060514, 0.00007018337, 0.000020326632)
+        float physics:mass = 0.067654
+        quatf physics:principalAxes = (0.99048537, -0.13761824, 0, 0)
+        rel physics:simulationOwner
+        vector3f physics:velocity = (0, 0, 0)
+    }
+
+    over "head_link2" (
+        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+    )
+    {
+        vector3f physics:angularVelocity = (0, 0, 0)
+        point3f physics:centerOfMass = (0.024473, -0.053558007, 0.0026343)
+        float3 physics:diagonalInertia = (0.0013024162, 0.0006988442, 0.0010146998)
+        float physics:mass = 0.34019
+        quatf physics:principalAxes = (0.96574664, 0.00045685688, 0.000527975, -0.2594863)
+        rel physics:simulationOwner
+        vector3f physics:velocity = (0, 0, 0)
+    }
+}
+
+def PhysicsScene "PhysicsScene" (
+    prepend apiSchemas = ["NewtonSceneAPI"]
+)
+{
+}
+

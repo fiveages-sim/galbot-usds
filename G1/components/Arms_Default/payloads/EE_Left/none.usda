@@ -1,0 +1,10 @@
+#usda 1.0
+(
+    defaultPrim = "Arms_Default"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "Arms_Default"
+{
+}

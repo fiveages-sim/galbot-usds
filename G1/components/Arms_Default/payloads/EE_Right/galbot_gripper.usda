@@ -1,0 +1,47 @@
+#usda 1.0
+(
+    defaultPrim = "Arms_Default"
+    metersPerUnit = 1
+    upAxis = "Z"
+    doc = "Galbot gripper on right_link7 at the previous mount: (-0.10927, 0, 0), (0, 0, 0.707107, 0.707107)."
+)
+
+def Xform "Arms_Default"
+{
+    over "right_link7"
+    {
+        def "Galbot_Gripper" (
+            prepend payload = @../../../Galbot_Gripper/Galbot_Gripper.usda@
+            variants = {
+                string Side = "right"
+                string Sensor = "none"
+            }
+        )
+        {
+            quatd xformOp:orient = (0, 0, 0.7071067811865476, 0.7071067811865475)
+            double3 xformOp:scale = (1, 1, 1)
+            double3 xformOp:translate = (-0.10927, 0, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+            over "root_joint" (
+                active = false
+            )
+            {
+            }
+
+            over "gripper_flange"
+            {
+                def PhysicsFixedJoint "AssemblerFixedJoint"
+                {
+                    rel physics:body0 = </Arms_Default/right_link7>
+                    rel physics:body1 = </Arms_Default/right_link7/Galbot_Gripper/gripper_flange>
+                    point3f physics:localPos0 = (-0.10927, 0, 0)
+                    point3f physics:localPos1 = (0, 0, 0)
+                    quatf physics:localRot0 = (0, 0, 0.70710677, 0.70710677)
+                    quatf physics:localRot1 = (1, 0, 0, 0)
+                    bool physics:excludeFromArticulation = 0
+                }
+            }
+        }
+    }
+}

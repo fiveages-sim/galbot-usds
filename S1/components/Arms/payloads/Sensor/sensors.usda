@@ -1,0 +1,95 @@
+#usda 1.0
+(
+    defaultPrim = "Arms"
+    metersPerUnit = 1
+    upAxis = "Z"
+    doc = """Wrist stands copied locally. Mount xforms match the previous Galbot S1 Arms.
+
+d435.usd authors optical_frame/Camera (Ry-90, lens +X). Same as Galbot Zero:
+deactivate that Camera and author left_hand_camera / right_hand_camera in place.
+Local xform stays identity; optical_frame already holds the look direction.
+"""
+)
+
+def Xform "Arms"
+{
+    over "left_link7"
+    {
+        def "camera_stand_left" (
+            prepend payload = @./camera_stand_left.usda@
+        )
+        {
+            quatf xformOp:orient = (6.123234e-17, 1, 0, 0)
+            double xformOp:rotateX:unitsResolve = 90
+            float3 xformOp:scale = (1, 1, 1)
+            double3 xformOp:translate = (0, 0, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale", "xformOp:rotateX:unitsResolve"]
+
+            over "d435"
+            {
+                over "optical_frame"
+                {
+                    over "Camera" (
+                        active = false
+                    )
+                    {
+                    }
+
+                    def Camera "left_hand_camera"
+                    {
+                        float2 clippingRange = (0.01, 10000000)
+                        float focalLength = 18.147562
+                        float focusDistance = 400
+                        float horizontalAperture = 24.95
+                        float verticalAperture = 13.936
+                        token projection = "perspective"
+                        quatd xformOp:orient = (1, 0, 0, 0)
+                        double3 xformOp:scale = (1, 1, 1)
+                        double3 xformOp:translate = (0, 0, 0)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                    }
+                }
+            }
+        }
+    }
+
+    over "right_link7"
+    {
+        def "camera_stand_right" (
+            prepend payload = @./camera_stand_right.usda@
+        )
+        {
+            quatf xformOp:orient = (1, 0, 0, 0)
+            double xformOp:rotateX:unitsResolve = 90
+            float3 xformOp:scale = (1, 1, 1)
+            double3 xformOp:translate = (0, 0, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale", "xformOp:rotateX:unitsResolve"]
+
+            over "d435"
+            {
+                over "optical_frame"
+                {
+                    over "Camera" (
+                        active = false
+                    )
+                    {
+                    }
+
+                    def Camera "right_hand_camera"
+                    {
+                        float2 clippingRange = (0.01, 10000000)
+                        float focalLength = 18.147562
+                        float focusDistance = 400
+                        float horizontalAperture = 24.95
+                        float verticalAperture = 13.936
+                        token projection = "perspective"
+                        quatd xformOp:orient = (1, 0, 0, 0)
+                        double3 xformOp:scale = (1, 1, 1)
+                        double3 xformOp:translate = (0, 0, 0)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                    }
+                }
+            }
+        }
+    }
+}

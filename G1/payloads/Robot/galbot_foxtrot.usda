@@ -1,0 +1,68 @@
+#usda 1.0
+(
+    defaultPrim = "Galbot_G1"
+    metersPerUnit = 1
+    upAxis = "Z"
+    doc = """Robot=galbot_foxtrot. The option name is the description package stem.
+
+Foxtrot URDF defaults enable_joint5=false: waist is body_joint1..4 only.
+Keep leg_link5 geometry (same Rx(90) weld as the xacro unless-branch) but
+freeze body_joint5 as Fixed and drop it from isaac:physics:robotJoints.
+"""
+)
+
+def Xform "Galbot_G1" (
+    variants = {
+        string Arms = "arms"
+        string Head = "foxtrot"
+    }
+    prepend variantSets = ["Arms", "Head"]
+)
+{
+    delete rel isaac:physics:robotJoints = </Galbot_G1/joints/body_joint5>
+
+    over "joints"
+    {
+        over "body_joint5" (
+            active = false
+        )
+        {
+        }
+
+        def PhysicsFixedJoint "body_joint5_fixed"
+        {
+            rel physics:body0 = </Galbot_G1/leg_link4>
+            rel physics:body1 = </Galbot_G1/leg_link5>
+            point3f physics:localPos0 = (0, 0, 0)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (0.70710677, 0.70710677, 0, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+            bool physics:excludeFromArticulation = 0
+        }
+    }
+
+    variantSet "Arms" = {
+        "none" {
+
+        }
+        "arms" (
+            prepend payload = @./payloads/Arms/arms.usda@
+        ) {
+            prepend rel isaac:physics:robotJoints = </Galbot_G1/leg_link5/leg_end_effector_mount_link/torso_base_link/Arms>
+            prepend rel isaac:physics:robotLinks = </Galbot_G1/leg_link5/leg_end_effector_mount_link/torso_base_link/Arms>
+
+        }
+    }
+    variantSet "Head" = {
+        "none" {
+
+        }
+        "foxtrot" (
+            prepend payload = @./payloads/Head/foxtrot.usda@
+        ) {
+            prepend rel isaac:physics:robotJoints = </Galbot_G1/leg_link5/leg_end_effector_mount_link/torso_base_link/Head>
+            prepend rel isaac:physics:robotLinks = </Galbot_G1/leg_link5/leg_end_effector_mount_link/torso_base_link/Head>
+
+        }
+    }
+}

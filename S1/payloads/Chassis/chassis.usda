@@ -1,0 +1,100 @@
+#usda 1.0
+(
+    defaultPrim = "Galbot_S1"
+    metersPerUnit = 1
+    upAxis = "Z"
+    doc = """Steering chassis under the column.
+
+xacro omni_chassis_column_mount_link is (-0.0715, 0, 0.55441) in the chassis
+base, so the chassis root in the column frame is (0.0715, 0, -0.55441).
+localPos0 matches that translate. No Physics variant here.
+"""
+)
+
+def Xform "Galbot_S1"
+{
+    def "SteeringChassis" (
+        prepend payload = @../../components/SteeringChassis/SteeringChassis.usda@
+        variants = {
+            string Robot = "robot"
+        }
+    )
+    {
+        quatd xformOp:orient = (1, 0, 0, 0)
+        double3 xformOp:scale = (1, 1, 1)
+        double3 xformOp:translate = (0.0715, 0, -0.55441)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+        over "base_link" (
+            delete apiSchemas = ["PhysicsArticulationRootAPI", "NewtonArticulationRootAPI", "PhysxArticulationAPI"]
+        )
+        {
+            def PhysicsFixedJoint "AssemblerFixedJoint"
+            {
+                rel physics:body0 = </Galbot_S1/base_link>
+                rel physics:body1 = </Galbot_S1/SteeringChassis/base_link>
+                point3f physics:localPos0 = (0.0715, 0, -0.55441)
+                point3f physics:localPos1 = (0, 0, 0)
+                quatf physics:localRot0 = (1, 0, 0, 0)
+                quatf physics:localRot1 = (1, 0, 0, 0)
+                bool physics:excludeFromArticulation = 0
+            }
+        }
+
+        over "Graphs"
+        {
+            over "steering_wheel_controller"
+            {
+                over "ReadSimTime"
+                {
+                    custom bool inputs:resetOnStop = 1
+                }
+
+                over "steer_articulation_controller"
+                {
+                    custom rel inputs:targetPrim = </Galbot_S1>
+                }
+
+                over "drive_articulation_controller"
+                {
+                    custom rel inputs:targetPrim = </Galbot_S1>
+                }
+            }
+
+            over "ROS_Odometry"
+            {
+                over "ReadSimTime"
+                {
+                    custom bool inputs:resetOnStop = 1
+                }
+
+                over "ComputeOdometry"
+                {
+                    custom rel inputs:chassisPrim = </Galbot_S1/SteeringChassis/base_link>
+                }
+
+                # WBC looks up world -> base_footprint (mobile_base_tcp.info).
+                # Publish that frame here. robot_state_publisher owns
+                # base_footprint -> base_link; the static link the other way
+                # never reaches the controller's /tf buffer.
+                over "PublisherOdometry"
+                {
+                    custom string inputs:chassisFrameId = "base_footprint"
+                    custom string inputs:odomFrameId = "odom"
+                }
+
+                over "TFOdom2Robot"
+                {
+                    custom string inputs:childFrameId = "base_footprint"
+                    custom string inputs:parentFrameId = "odom"
+                }
+
+                over "TFBaseLink2Footprint" (
+                    active = false
+                )
+                {
+                }
+            }
+        }
+    }
+}

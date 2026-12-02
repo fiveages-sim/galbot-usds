@@ -1,0 +1,51 @@
+#usda 1.0
+(
+    defaultPrim = "Arms"
+    metersPerUnit = 1
+    upAxis = "Z"
+    doc = "Left Ge103 on left_link7 flange. Identity on the mount frame. Weld body is link7."
+)
+
+def Xform "Arms"
+{
+    over "left_link7"
+    {
+        over "left_end_effector_mount_link"
+        {
+            def "Gripper_Ge103In" (
+                prepend payload = @../../../Gripper_Ge103In/Gripper_Ge103In.usda@
+                variants = {
+                    string Sensor = "none"
+                    string Side = "left"
+                }
+            )
+            {
+                quatd xformOp:orient = (1, 0, 0, 0)
+                double3 xformOp:scale = (1, 1, 1)
+                double3 xformOp:translate = (0, 0, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                over "root_joint" (
+                    active = false
+                    delete apiSchemas = ["PhysicsArticulationRootAPI", "NewtonArticulationRootAPI", "PhysxArticulationAPI"]
+                )
+                {
+                }
+
+                over "base_link"
+                {
+                    def PhysicsFixedJoint "AssemblerFixedJoint"
+                    {
+                        rel physics:body0 = </Arms/left_link7>
+                        rel physics:body1 = </Arms/left_link7/left_end_effector_mount_link/Gripper_Ge103In/base_link>
+                        point3f physics:localPos0 = (-0.14000000059604645, 0, 0)
+                        point3f physics:localPos1 = (0, 0, 0)
+                        quatf physics:localRot0 = (1.3335472e-11, 0.0000036517765, -1, -0.0000036517765)
+                        quatf physics:localRot1 = (1, 0, 0, 0)
+                        bool physics:excludeFromArticulation = 0
+                    }
+                }
+            }
+        }
+    }
+}

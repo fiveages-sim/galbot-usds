@@ -1,0 +1,150 @@
+#usda 1.0
+(
+    customLayerData = {
+        dictionary cameraSettings = {
+            dictionary Front = {
+                double3 position = (5, 0, 0)
+                double radius = 5
+            }
+            dictionary Perspective = {
+                double3 position = (1.0054599452849493, 1.0054599452849504, 1.0054600406275511)
+                double3 target = (-3.9780383653820195e-8, -3.9780382321552565e-8, 7.956076863990802e-8)
+            }
+            dictionary Right = {
+                double3 position = (0, -5, 0)
+                double radius = 5
+            }
+            dictionary Top = {
+                double3 position = (0, 0, 5)
+                double radius = 5
+            }
+            string boundCamera = "/OmniverseKit_Persp"
+        }
+        dictionary omni_layer = {
+            string authoring_layer = "./Gripper_Ge103In.usd"
+            dictionary locked = {
+            }
+            dictionary muteness = {
+            }
+        }
+        dictionary renderSettings = {
+        }
+    }
+    defaultPrim = "Gripper_Ge103In"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+over "Gripper_Ge103In"
+{
+    over "base_link" (
+        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+    )
+    {
+        point3f physics:centerOfMass = (0.054959986, -0.0020077338, -0.04860537)
+        float3 physics:diagonalInertia = (0.0010356735, 0.005304727, 0.0045934515)
+        float physics:mass = 0.90839463
+        quatf physics:principalAxes = (0.92864424, 0.19612959, 0.30677405, -0.0710132)
+    }
+
+    over "left_active_link1" (
+        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+    )
+    {
+        point3f physics:centerOfMass = (0.016014721, -0.0020208822, 0.00000451699)
+        float3 physics:diagonalInertia = (0.000010725477, 0.000040532672, 0.00003134906)
+        float physics:mass = 0.04322702
+        quatf physics:principalAxes = (0.998198, 0.05314872, 0.02541198, 0.011413314)
+    }
+
+    over "joints"
+    {
+        # Linkage hold gains (AG2F90 / AG2F120S). Stiff 600000/60000 lets mimic followers lag.
+        def PhysicsRevoluteJoint "gripper_joint" (
+            prepend apiSchemas = ["PhysicsJointStateAPI:angular", "PhysicsDriveAPI:angular"]
+        )
+        {
+            float drive:angular:physics:damping = 1
+            float drive:angular:physics:maxForce = 20
+            float drive:angular:physics:stiffness = 10
+            float drive:angular:physics:targetPosition = 0
+            uniform token drive:angular:physics:type = "force"
+            uniform token physics:axis = "Z"
+            prepend rel physics:body0 = </Gripper_Ge103In/base_link>
+            prepend rel physics:body1 = </Gripper_Ge103In/left_active_link1>
+            float physics:breakForce = 3.4028235e38
+            float physics:breakTorque = 3.4028235e38
+            float physics:JointEquivalentInertia = 0.0015690321
+            point3f physics:localPos0 = (0.0942, 0, -0.061)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (0.6565379, -0.6565403, -0.26259506, -0.262596)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+            float physics:lowerLimit = 0
+            float physics:upperLimit = 93.718704
+        }
+
+        def PhysicsRevoluteJoint "active_joint2" (
+            prepend apiSchemas = ["PhysicsJointStateAPI:angular"]
+        )
+        {
+            uniform token physics:axis = "Z"
+            prepend rel physics:body0 = </Gripper_Ge103In/left_active_link1>
+            prepend rel physics:body1 = </Gripper_Ge103In/left_active_link2>
+            float physics:breakForce = 3.4028235e38
+            float physics:breakTorque = 3.4028235e38
+            float physics:JointEquivalentInertia = 0.00033220564
+            point3f physics:localPos0 = (0.05492, 0, 0)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (0.3939235, 0, 0, 0.91914326)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+            float physics:lowerLimit = -112.46245
+            float physics:upperLimit = 18.743742
+        }
+
+        def PhysicsRevoluteJoint "passive_joint" (
+            prepend apiSchemas = ["PhysicsJointStateAPI:angular"]
+        )
+        {
+            uniform token physics:axis = "Z"
+            prepend rel physics:body0 = </Gripper_Ge103In/base_link>
+            prepend rel physics:body1 = </Gripper_Ge103In/left_passive_link>
+            float physics:breakForce = 3.4028235e38
+            float physics:breakTorque = 3.4028235e38
+            float physics:JointEquivalentInertia = 0.0004418043
+            point3f physics:localPos0 = (0.0942, 0, -0.074)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (0.6565379, -0.6565403, -0.26259506, -0.262596)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+            float physics:lowerLimit = -18.743742
+            float physics:upperLimit = 112.46245
+        }
+    }
+
+    over "left_active_link2" (
+        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+    )
+    {
+        point3f physics:centerOfMass = (0.011642407, 0.002495004, -0.0151716145)
+        float3 physics:diagonalInertia = (0.00007798717, 0.000087014574, 0.000026048136)
+        float physics:mass = 0.07548248
+        quatf physics:principalAxes = (1, 0, 0, 0)
+    }
+
+    over "left_passive_link" (
+        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+    )
+    {
+        point3f physics:centerOfMass = (0.021565733, 0.0008736194, 0.00000194996)
+        float3 physics:diagonalInertia = (0.0000073448373, 0.000040063005, 0.00003317575)
+        float physics:mass = 0.03321334
+        quatf physics:principalAxes = (0.9925646, 0.012640032, 0.12027655, -0.0137586435)
+    }
+
+    def PhysicsFixedJoint "root_joint" (
+        prepend apiSchemas = ["PhysicsArticulationRootAPI"]
+    )
+    {
+        rel physics:body1 = </Gripper_Ge103In/base_link>
+    }
+}
+

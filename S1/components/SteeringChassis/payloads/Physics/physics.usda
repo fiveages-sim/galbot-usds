@@ -1,0 +1,253 @@
+#usda 1.0
+(
+    defaultPrim = "SteeringChassis"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+over "SteeringChassis"
+{
+    # Four collision hulls, 0.187934 m^3, at 1000 kg/m^3.
+    over "base_link" (
+        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "PhysicsArticulationRootAPI"]
+    )
+    {
+        point3f physics:centerOfMass = (-0.010658, -0.000334, 0.186659)
+        float physics:mass = 187.934
+    }
+
+    over "wheel_steering_link1" (
+        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+    )
+    {
+        point3f physics:centerOfMass = (0.00015, 0.03309, 0.06755)
+        float3 physics:diagonalInertia = (0.016676808, 0.015414784, 0.0047528385)
+        float physics:mass = 2.14
+        quatf physics:principalAxes = (0.9865497, 0.16331297, -0.0010198721, 0.006905794)
+    }
+
+    over "joints"
+    {
+        def PhysicsRevoluteJoint "wheel_steering_joint1" (
+            prepend apiSchemas = ["PhysicsJointStateAPI:angular"]
+        )
+        {
+            uniform token physics:axis = "Z"
+            rel physics:body0 = </SteeringChassis/base_link>
+            rel physics:body1 = </SteeringChassis/wheel_steering_link1>
+            float physics:breakForce = 3.4028235e38
+            float physics:breakTorque = 3.4028235e38
+            float physics:JointEquivalentInertia = 0.5787976
+            point3f physics:localPos0 = (0.247, -0.247, 0.0535)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (1, 0, 0, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+            float physics:lowerLimit = -169.88197
+            float physics:upperLimit = 169.88197
+            float state:angular:physics:position = 0
+            float state:angular:physics:velocity = 0
+        }
+
+        def PhysicsRevoluteJoint "wheel_driving_joint1" (
+            prepend apiSchemas = ["PhysicsJointStateAPI:angular"]
+        )
+        {
+            uniform token physics:axis = "Z"
+            rel physics:body0 = </SteeringChassis/wheel_steering_link1>
+            rel physics:body1 = </SteeringChassis/wheel_driving_link1>
+            float physics:breakForce = 3.4028235e38
+            float physics:breakTorque = 3.4028235e38
+            float physics:JointEquivalentInertia = 0.0065721213
+            point3f physics:localPos0 = (0, 0, 0)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (0.70710677, -0.70710677, 0, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+            float physics:lowerLimit = -inf
+            float physics:upperLimit = inf
+        }
+
+        def PhysicsRevoluteJoint "wheel_steering_joint2" (
+            prepend apiSchemas = ["PhysicsJointStateAPI:angular"]
+        )
+        {
+            uniform token physics:axis = "Z"
+            rel physics:body0 = </SteeringChassis/base_link>
+            rel physics:body1 = </SteeringChassis/wheel_steering_link2>
+            float physics:breakForce = 3.4028235e38
+            float physics:breakTorque = 3.4028235e38
+            float physics:JointEquivalentInertia = 0.57731414
+            point3f physics:localPos0 = (0.247, 0.247, 0.0535)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (1, 0, 0, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+            float physics:lowerLimit = -169.88197
+            float physics:upperLimit = 169.88197
+            float state:angular:physics:position = 0
+            float state:angular:physics:velocity = 0
+        }
+
+        def PhysicsRevoluteJoint "wheel_driving_joint2" (
+            prepend apiSchemas = ["PhysicsJointStateAPI:angular"]
+        )
+        {
+            uniform token physics:axis = "Z"
+            rel physics:body0 = </SteeringChassis/wheel_steering_link2>
+            rel physics:body1 = </SteeringChassis/wheel_driving_link2>
+            float physics:breakForce = 3.4028235e38
+            float physics:breakTorque = 3.4028235e38
+            float physics:JointEquivalentInertia = 0.0065759677
+            point3f physics:localPos0 = (0, 0, 0)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (0.70710677, -0.70710677, 0, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+            float physics:lowerLimit = -inf
+            float physics:upperLimit = inf
+        }
+
+        def PhysicsRevoluteJoint "wheel_steering_joint3" (
+            prepend apiSchemas = ["PhysicsJointStateAPI:angular"]
+        )
+        {
+            uniform token physics:axis = "Z"
+            rel physics:body0 = </SteeringChassis/base_link>
+            rel physics:body1 = </SteeringChassis/wheel_steering_link3>
+            float physics:breakForce = 3.4028235e38
+            float physics:breakTorque = 3.4028235e38
+            float physics:JointEquivalentInertia = 0.5784374
+            point3f physics:localPos0 = (-0.247, -0.247, 0.0535)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (1, 0, 0, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+            float physics:lowerLimit = -169.88197
+            float physics:upperLimit = 169.88197
+            float state:angular:physics:position = 0
+            float state:angular:physics:velocity = 0
+        }
+
+        def PhysicsRevoluteJoint "wheel_driving_joint3" (
+            prepend apiSchemas = ["PhysicsJointStateAPI:angular"]
+        )
+        {
+            uniform token physics:axis = "Z"
+            rel physics:body0 = </SteeringChassis/wheel_steering_link3>
+            rel physics:body1 = </SteeringChassis/wheel_driving_link3>
+            float physics:breakForce = 3.4028235e38
+            float physics:breakTorque = 3.4028235e38
+            float physics:JointEquivalentInertia = 0.0065721213
+            point3f physics:localPos0 = (0, 0, 0)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (0.70710677, -0.70710677, 0, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+            float physics:lowerLimit = -inf
+            float physics:upperLimit = inf
+        }
+
+        def PhysicsRevoluteJoint "wheel_steering_joint4" (
+            prepend apiSchemas = ["PhysicsJointStateAPI:angular"]
+        )
+        {
+            uniform token physics:axis = "Z"
+            rel physics:body0 = </SteeringChassis/base_link>
+            rel physics:body1 = </SteeringChassis/wheel_steering_link4>
+            float physics:breakForce = 3.4028235e38
+            float physics:breakTorque = 3.4028235e38
+            float physics:JointEquivalentInertia = 0.57767755
+            point3f physics:localPos0 = (-0.247, 0.247, 0.0535)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (1, 0, 0, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+            float physics:lowerLimit = -169.88197
+            float physics:upperLimit = 169.88197
+            float state:angular:physics:position = 0
+            float state:angular:physics:velocity = 0
+        }
+
+        def PhysicsRevoluteJoint "wheel_driving_joint4" (
+            prepend apiSchemas = ["PhysicsJointStateAPI:angular"]
+        )
+        {
+            uniform token physics:axis = "Z"
+            rel physics:body0 = </SteeringChassis/wheel_steering_link4>
+            rel physics:body1 = </SteeringChassis/wheel_driving_link4>
+            float physics:breakForce = 3.4028235e38
+            float physics:breakTorque = 3.4028235e38
+            float physics:JointEquivalentInertia = 0.0065759677
+            point3f physics:localPos0 = (0, 0, 0)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (0.70710677, -0.70710677, 0, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+            float physics:lowerLimit = -inf
+            float physics:upperLimit = inf
+        }
+    }
+
+    over "wheel_driving_link1" (
+        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+    )
+    {
+        point3f physics:centerOfMass = (0, 0, 0.00068)
+        float3 physics:diagonalInertia = (0.0032173148, 0.003217225, 0.00475868)
+        float physics:mass = 1.57
+        quatf physics:principalAxes = (0.99338734, -0.0000993875, 0.000044142766, 0.11481157)
+    }
+
+    over "wheel_steering_link2" (
+        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+    )
+    {
+        point3f physics:centerOfMass = (-0.00015, -0.03309, 0.06755)
+        float3 physics:diagonalInertia = (0.016676808, 0.015414784, 0.0047528385)
+        float physics:mass = 2.14
+        quatf physics:principalAxes = (0.9865497, 0.16331297, -0.0010198721, 0.006905794)
+    }
+
+    over "wheel_driving_link2" (
+        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+    )
+    {
+        point3f physics:centerOfMass = (0, 0, -0.00068)
+        float3 physics:diagonalInertia = (0.0032173148, 0.003217225, 0.00475868)
+        float physics:mass = 1.57
+        quatf physics:principalAxes = (0.99338734, -0.0000993875, 0.000044142766, 0.11481157)
+    }
+
+    over "wheel_steering_link3" (
+        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+    )
+    {
+        point3f physics:centerOfMass = (0.00015, 0.03309, 0.06755)
+        float3 physics:diagonalInertia = (0.016676808, 0.015414784, 0.0047528385)
+        float physics:mass = 2.14
+        quatf physics:principalAxes = (0.9865497, 0.16331297, -0.0010198721, 0.006905794)
+    }
+
+    over "wheel_driving_link3" (
+        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+    )
+    {
+        point3f physics:centerOfMass = (0, 0, 0.00068)
+        float3 physics:diagonalInertia = (0.0032173148, 0.003217225, 0.00475868)
+        float physics:mass = 1.57
+        quatf physics:principalAxes = (0.99338734, -0.0000993875, 0.000044142766, 0.11481157)
+    }
+
+    over "wheel_steering_link4" (
+        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+    )
+    {
+        point3f physics:centerOfMass = (-0.00015, -0.03309, 0.06755)
+        float3 physics:diagonalInertia = (0.016676808, 0.015414784, 0.0047528385)
+        float physics:mass = 2.14
+        quatf physics:principalAxes = (0.9865497, 0.16331297, -0.0010198721, 0.006905794)
+    }
+
+    over "wheel_driving_link4" (
+        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+    )
+    {
+        point3f physics:centerOfMass = (0, 0, -0.00068)
+        float3 physics:diagonalInertia = (0.0032173148, 0.003217225, 0.00475868)
+        float physics:mass = 1.57
+        quatf physics:principalAxes = (0.99338734, -0.0000993875, 0.000044142766, 0.11481157)
+    }
+}

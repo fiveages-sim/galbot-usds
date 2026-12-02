@@ -1,0 +1,54 @@
+#usda 1.0
+(
+    defaultPrim = "Arms_Default"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "Arms_Default"
+{
+    over "left_link7"
+    {
+        over "left_wrist_camera_stand"
+        {
+            over "d405_stand" (
+                active = false
+            )
+            {
+                token visibility = "invisible"
+            }
+
+            over "d415_stand" (
+                active = true
+            )
+            {
+                token visibility = "inherited"
+                over "d415"
+                {
+                    over "optical_frame"
+                    {
+                        over "Camera" (
+                            active = false
+                        )
+                        {
+                        }
+
+                        def Camera "left_hand_camera"
+                        {
+                            float2 clippingRange = (0.05, 10)
+                            float focalLength = 18.147562
+                            float focusDistance = 0.4
+                            float horizontalAperture = 24.94495
+                            float verticalAperture = 13.93239
+                            token projection = "perspective"
+                            quatd xformOp:orient = (1, 0, 0, 0)
+                            double3 xformOp:scale = (1, 1, 1)
+                            double3 xformOp:translate = (0, 0, 0)
+                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
