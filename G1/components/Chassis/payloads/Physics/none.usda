@@ -1,0 +1,15 @@
+#usda 1.0
+(
+    defaultPrim = "OmniChassis"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+over "OmniChassis"
+{
+    over "joints" (
+        active = false
+    )
+    {
+    }
+}

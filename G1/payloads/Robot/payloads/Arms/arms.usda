@@ -1,0 +1,60 @@
+#usda 1.0
+(
+    defaultPrim = "Galbot_G1"
+    metersPerUnit = 1
+    upAxis = "Z"
+    doc = """Shared Arms_Default on torso_base_link.
+
+xacro mounts left/right_base at y=0.172; the asset already places them at
+x=±0.20843 under arm_base, so the Arms root translate is (0, 0.172, 0).
+Foxtrot pins Camera_*=d415 and EE_*=galbot_gripper. Golf uses arms_golf.usda.
+"""
+)
+
+def Xform "Galbot_G1"
+{
+    over "leg_link5"
+    {
+        over "leg_end_effector_mount_link"
+        {
+            over "torso_base_link"
+            {
+                def "Arms" (
+                    prepend payload = @../../../../components/Arms_Default/Arms_Default.usda@
+                    variants = {
+                        string Camera_Left = "d415"
+                        string Camera_Right = "d415"
+                        string EE_Left = "galbot_gripper"
+                        string EE_Right = "galbot_gripper"
+                    }
+                )
+                {
+                    quatd xformOp:orient = (1, 0, 0, 0)
+                    double3 xformOp:scale = (1, 1, 1)
+                    double3 xformOp:translate = (0, 0.172, 0)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                    over "root_joint" (
+                        active = false
+                    )
+                    {
+                    }
+
+                    over "arm_base"
+                    {
+                        def PhysicsFixedJoint "AssemblerFixedJoint"
+                        {
+                            rel physics:body0 = </Galbot_G1/leg_link5>
+                            rel physics:body1 = </Galbot_G1/leg_link5/leg_end_effector_mount_link/torso_base_link/Arms/arm_base>
+                            point3f physics:localPos0 = (0, 0.172, 0)
+                            point3f physics:localPos1 = (0, 0, 0)
+                            quatf physics:localRot0 = (1, 0, 0, 0)
+                            quatf physics:localRot1 = (1, 0, 0, 0)
+                            bool physics:excludeFromArticulation = 0
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

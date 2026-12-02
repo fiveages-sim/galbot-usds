@@ -1,0 +1,181 @@
+#usda 1.0
+(
+    customLayerData = {
+        dictionary cameraSettings = {
+            dictionary Front = {
+                double3 position = (5, 0, 0)
+                double radius = 5
+            }
+            dictionary Perspective = {
+                double3 position = (0.326090416233134, -1.1503049775811882, -1.1256460147110505)
+                double3 target = (0.07994256737895519, 0.6159396205142402, 0.49698078377499355)
+            }
+            dictionary Right = {
+                double3 position = (0, -5, 0)
+                double radius = 5
+            }
+            dictionary Top = {
+                double3 position = (0, 0, 5)
+                double radius = 5
+            }
+            string boundCamera = "/OmniverseKit_Persp"
+        }
+        dictionary omni_layer = {
+            string authoring_layer = "./OmniChassis.usd"
+            dictionary locked = {
+            }
+            dictionary muteness = {
+            }
+        }
+        dictionary renderSettings = {
+        }
+    }
+    endTimeCode = 0
+    metersPerUnit = 1
+    startTimeCode = -1
+    upAxis = "Z"
+)
+
+def Scope "Instances"
+{
+    def Xform "mesh" (
+        prepend references = @./geometries.usd@</Geometries/mesh>
+    )
+    {
+        over "mesh"
+        {
+            over "green_light" (
+                apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                custom rel material:binding
+                prepend rel material:binding = </Instances/mesh/VisualMaterials/green_light>
+            }
+
+            over "metal_aluminum" (
+                apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                custom rel material:binding
+                prepend rel material:binding = </Instances/mesh/VisualMaterials/metal_aluminum>
+            }
+
+            over "medium_yellow" (
+                apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                custom rel material:binding
+                prepend rel material:binding = </Instances/mesh/VisualMaterials/medium_yellow>
+            }
+
+            over "plastic_gary" (
+                apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                custom rel material:binding
+                prepend rel material:binding = </Instances/mesh/VisualMaterials/plastic_gary>
+            }
+
+            over "plastic_black" (
+                apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                custom rel material:binding
+                prepend rel material:binding = </Instances/mesh/VisualMaterials/plastic_black>
+            }
+
+            over "metal_aluminum0" (
+                apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                custom rel material:binding
+                prepend rel material:binding = </Instances/mesh/VisualMaterials/metal_aluminum>
+            }
+
+            over "medium_yellow0" (
+                apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                custom rel material:binding
+                prepend rel material:binding = </Instances/mesh/VisualMaterials/medium_yellow>
+            }
+
+            over "light_silver" (
+                apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                custom rel material:binding
+                prepend rel material:binding = </Instances/mesh/VisualMaterials/light_silver>
+            }
+
+            over "green_light0" (
+                apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                custom rel material:binding
+                prepend rel material:binding = </Instances/mesh/VisualMaterials/green_light>
+            }
+
+            over "glacier_white" (
+                apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                custom rel material:binding
+                prepend rel material:binding = </Instances/mesh/VisualMaterials/glacier_white>
+            }
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "green_light" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/green_light>
+            )
+            {
+            }
+
+            def Material "metal_aluminum" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/metal_aluminum>
+            )
+            {
+            }
+
+            def Material "medium_yellow" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/medium_yellow>
+            )
+            {
+            }
+
+            def Material "plastic_gary" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/plastic_gary>
+            )
+            {
+            }
+
+            def Material "plastic_black" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/plastic_black>
+            )
+            {
+            }
+
+            def Material "light_silver" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/light_silver>
+            )
+            {
+            }
+
+            def Material "glacier_white" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/glacier_white>
+            )
+            {
+            }
+        }
+    }
+}
+

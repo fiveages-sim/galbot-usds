@@ -1,0 +1,11 @@
+#usda 1.0
+(
+    defaultPrim = "Galbot_Gripper"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "Galbot_Gripper"
+{
+}
+

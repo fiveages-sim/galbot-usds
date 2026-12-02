@@ -1,0 +1,248 @@
+#usda 1.0
+(
+    defaultPrim = "Galbot_Gripper"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+over "Galbot_Gripper"
+{
+    over "gripper_flange" (
+        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+    )
+    {
+        vector3f physics:angularVelocity = (0, 0, 0)
+        point3f physics:centerOfMass = (0.0300178, -0.00004260684, 0.00004307618)
+        float3 physics:diagonalInertia = (0.000048397967, 0.00011809972, 0.00010241363)
+        float physics:mass = 0.092752
+        quatf physics:principalAxes = (0.9999997, -0.00000957062, -0.0005008632, -0.0007224064)
+        rel physics:simulationOwner
+        vector3f physics:velocity = (0, 0, 0)
+    }
+
+    over "gripper_r_knuckle_link" (
+        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+    )
+    {
+        vector3f physics:angularVelocity = (-9.858326e-20, -1.6539527e-12, -1.9716653e-19)
+        point3f physics:centerOfMass = (0.024101, 0, 0)
+        float3 physics:diagonalInertia = (9.2131e-8, 0.000001559, 0.0000014931)
+        float physics:mass = 0.0070682
+        quatf physics:principalAxes = (1, 0, 0, 0)
+        rel physics:simulationOwner
+        vector3f physics:velocity = (-6.594573e-16, -2.6884414e-23, 2.2168616e-16)
+    }
+
+    over "joints"
+    {
+        def PhysicsRevoluteJoint "gripper_joint" (
+            prepend apiSchemas = ["PhysicsJointStateAPI:angular", "PhysicsDriveAPI:angular"]
+        )
+        {
+            float drive:angular:physics:damping = 1
+            float drive:angular:physics:maxForce = 1.0
+            float drive:angular:physics:stiffness = 10
+            float drive:angular:physics:targetPosition = 0
+            uniform token drive:angular:physics:type = "force"
+            uniform token physics:axis = "Z"
+            custom rel physics:body0
+            append rel physics:body0 = </Galbot_Gripper/gripper_flange>
+            custom rel physics:body1
+            append rel physics:body1 = </Galbot_Gripper/gripper_r_knuckle_link>
+            float physics:breakForce = 3.4028235e38
+            float physics:breakTorque = 3.4028235e38
+            float physics:JointEquivalentInertia = 0.00009756079
+            point3f physics:localPos0 = (0.081, 0, 0.0385)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (0.41272208, -0.41272208, 0.57416064, 0.57416064)
+            quatf physics:localRot1 = (0, 0, 1, 0)
+            float physics:lowerLimit = 0
+            float physics:upperLimit = 97.57471
+            float state:angular:physics:position = 8.614271e-16
+            float state:angular:physics:velocity = -1.6539527e-12
+        }
+
+        def PhysicsRevoluteJoint "gripper_l_inner_knuckle_joint" (
+            prepend apiSchemas = ["PhysicsJointStateAPI:angular"]
+        )
+        {
+            uniform token physics:axis = "Z"
+            custom rel physics:body0
+            append rel physics:body0 = </Galbot_Gripper/gripper_flange>
+            custom rel physics:body1
+            append rel physics:body1 = </Galbot_Gripper/gripper_l_inner_knuckle_link>
+            float physics:breakForce = 3.4028235e38
+            float physics:breakTorque = 3.4028235e38
+            float physics:JointEquivalentInertia = 0.0003175698
+            point3f physics:localPos0 = (0.0855, 0, -0.026)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (0.57416064, 0.57416064, 0.41272208, -0.41272208)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+            float physics:lowerLimit = -120
+            float physics:upperLimit = 120
+            float state:angular:physics:position = 4.519746e-16
+            float state:angular:physics:velocity = -3.383163e-13
+        }
+
+        def PhysicsRevoluteJoint "gripper_l_finger_joint" (
+            prepend apiSchemas = ["PhysicsJointStateAPI:angular"]
+        )
+        {
+            uniform token physics:axis = "Z"
+            custom rel physics:body0
+            append rel physics:body0 = </Galbot_Gripper/gripper_l_inner_knuckle_link>
+            custom rel physics:body1
+            append rel physics:body1 = </Galbot_Gripper/gripper_l_finger_link>
+            float physics:breakForce = 3.4028235e38
+            float physics:breakTorque = 3.4028235e38
+            float physics:JointEquivalentInertia = 0.00005961925
+            point3f physics:localPos0 = (0.045, 0, 0)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (0.8119858, 0, 0, 0.5836772)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+            float physics:lowerLimit = -120
+            float physics:upperLimit = 120
+            float state:angular:physics:position = -4.869695e-16
+            float state:angular:physics:velocity = 3.1591646e-13
+        }
+
+        def PhysicsRevoluteJoint "gripper_l_knuckle_joint" (
+            prepend apiSchemas = ["PhysicsJointStateAPI:angular"]
+        )
+        {
+            uniform token physics:axis = "Z"
+            custom rel physics:body0
+            append rel physics:body0 = </Galbot_Gripper/gripper_flange>
+            custom rel physics:body1
+            append rel physics:body1 = </Galbot_Gripper/gripper_l_knuckle_link>
+            float physics:breakForce = 3.4028235e38
+            float physics:breakTorque = 3.4028235e38
+            float physics:JointEquivalentInertia = 0.000097567325
+            point3f physics:localPos0 = (0.081, 0, -0.0385)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (0.57416064, 0.57416064, 0.41272208, -0.41272208)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+            float physics:lowerLimit = -120
+            float physics:upperLimit = 120
+            float state:angular:physics:position = 4.3129697e-16
+            float state:angular:physics:velocity = -3.5109472e-13
+        }
+
+        def PhysicsRevoluteJoint "gripper_r_inner_knuckle_joint" (
+            prepend apiSchemas = ["PhysicsJointStateAPI:angular"]
+        )
+        {
+            uniform token physics:axis = "Z"
+            custom rel physics:body0
+            append rel physics:body0 = </Galbot_Gripper/gripper_flange>
+            custom rel physics:body1
+            append rel physics:body1 = </Galbot_Gripper/gripper_r_inner_knuckle_link>
+            float physics:breakForce = 3.4028235e38
+            float physics:breakTorque = 3.4028235e38
+            float physics:JointEquivalentInertia = 0.00031750157
+            point3f physics:localPos0 = (0.0855, 0, 0.026)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (0.57416064, 0.57416064, -0.41272208, 0.41272208)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+            float physics:lowerLimit = -120
+            float physics:upperLimit = 120
+            float state:angular:physics:position = -3.6703267e-15
+            float state:angular:physics:velocity = 2.8991276e-12
+        }
+
+        def PhysicsRevoluteJoint "gripper_r_finger_joint" (
+            prepend apiSchemas = ["PhysicsJointStateAPI:angular"]
+        )
+        {
+            uniform token physics:axis = "Z"
+            custom rel physics:body0
+            append rel physics:body0 = </Galbot_Gripper/gripper_r_inner_knuckle_link>
+            custom rel physics:body1
+            append rel physics:body1 = </Galbot_Gripper/gripper_r_finger_link>
+            float physics:breakForce = 3.4028235e38
+            float physics:breakTorque = 3.4028235e38
+            float physics:JointEquivalentInertia = 0.000059616807
+            point3f physics:localPos0 = (0.045, 0, 0)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (0.8119858, 0, 0, -0.5836772)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+            float physics:lowerLimit = -120
+            float physics:upperLimit = 120
+            float state:angular:physics:position = 3.3766816e-15
+            float state:angular:physics:velocity = -2.6776404e-12
+        }
+    }
+
+    over "gripper_l_inner_knuckle_link" (
+        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+    )
+    {
+        vector3f physics:angularVelocity = (-2.0165222e-20, 3.3831613e-13, 1.0082611e-20)
+        point3f physics:centerOfMass = (0.023769, 0, 0)
+        float3 physics:diagonalInertia = (1.044e-7, 0.0000016385, 0.000001566)
+        float physics:mass = 0.007802
+        quatf physics:principalAxes = (1, 0, 0, 0)
+        rel physics:simulationOwner
+        vector3f physics:velocity = (-1.3303387e-16, -2.1996845e-23, -4.472126e-17)
+    }
+
+    over "gripper_l_finger_link" (
+        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+    )
+    {
+        vector3f physics:angularVelocity = (3.080983e-20, 2.239978e-14, 4.7742755e-20)
+        point3f physics:centerOfMass = (0.016809, 0.0019094, 0)
+        float3 physics:diagonalInertia = (5.5426e-7, 0.0000018538, 0.0000015262)
+        float physics:mass = 0.015957
+        quatf physics:principalAxes = (1, 0, 0, 0)
+        rel physics:simulationOwner
+        vector3f physics:velocity = (-2.5111607e-16, -1.4909422e-23, -9.123879e-17)
+    }
+
+    over "gripper_l_knuckle_link" (
+        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+    )
+    {
+        vector3f physics:angularVelocity = (-2.0926876e-20, 3.510948e-13, 1.0463438e-20)
+        point3f physics:centerOfMass = (0.024101, 0, 0)
+        float3 physics:diagonalInertia = (9.2131e-8, 0.000001559, 0.0000014931)
+        float physics:mass = 0.0070682
+        quatf physics:principalAxes = (1, 0, 0, 0)
+        rel physics:simulationOwner
+        vector3f physics:velocity = (-1.3998704e-16, -2.282768e-23, -4.7058686e-17)
+    }
+
+    over "gripper_r_inner_knuckle_link" (
+        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+    )
+    {
+        vector3f physics:angularVelocity = (8.6400734e-20, -2.8991276e-12, 2.5920216e-19)
+        point3f physics:centerOfMass = (0.023769, 0, 0)
+        float3 physics:diagonalInertia = (1.044e-7, 0.0000016385, 0.000001566)
+        float physics:mass = 0.007802
+        quatf physics:principalAxes = (1, 0, 0, 0)
+        rel physics:simulationOwner
+        vector3f physics:velocity = (-1.1400043e-15, -4.712429e-23, 3.8322889e-16)
+    }
+
+    over "gripper_r_finger_link" (
+        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+    )
+    {
+        vector3f physics:angularVelocity = (-2.3279876e-19, -2.2148653e-13, -5.9997394e-20)
+        point3f physics:centerOfMass = (0.016809, -0.0019094, 0)
+        float3 physics:diagonalInertia = (5.5426e-7, 0.0000018538, 0.0000015262)
+        float physics:mass = 0.015957
+        quatf physics:principalAxes = (1, 0, 0, 0)
+        rel physics:simulationOwner
+        vector3f physics:velocity = (-2.1509013e-15, -7.222614e-23, 7.905165e-16)
+    }
+
+    def PhysicsFixedJoint "root_joint" (
+        prepend apiSchemas = ["PhysicsArticulationRootAPI"]
+    )
+    {
+        rel physics:body1 = </Galbot_Gripper/gripper_flange>
+    }
+}
+

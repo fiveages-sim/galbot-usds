@@ -1,0 +1,86 @@
+#usda 1.0
+(
+    defaultPrim = "Galbot_One"
+    metersPerUnit = 1
+    upAxis = "Z"
+    doc = """Omni chassis under the leg mount.
+
+The body base_link frame is omni_chassis_leg_mount_link. The chassis mount
+link is (0.134, -0.087, 0.13) in the chassis base, so the chassis root in
+the body frame is (-0.134, 0.087, -0.13). localPos0 matches that translate.
+No Physics variant here.
+
+fixed_base.info baseFrame is base_footprint. Publish odom's child as that
+frame. robot_state_publisher owns base_footprint -> base_link.
+"""
+)
+
+def Xform "Galbot_One"
+{
+    def "Chassis" (
+        prepend payload = @../../components/Chassis/Chassis.usda@
+        delete apiSchemas = ["PhysicsArticulationRootAPI", "NewtonArticulationRootAPI", "PhysxArticulationAPI"]
+        variants = {
+            string Robot = "robot"
+        }
+    )
+    {
+        quatd xformOp:orient = (1, 0, 0, 0)
+        double3 xformOp:scale = (1, 1, 1)
+        double3 xformOp:translate = (-0.134, 0.087, -0.13)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+        over "base_link"
+        {
+            def PhysicsFixedJoint "AssemblerFixedJoint"
+            {
+                rel physics:body0 = </Galbot_One/base_link>
+                rel physics:body1 = </Galbot_One/Chassis/base_link>
+                point3f physics:localPos0 = (-0.134, 0.087, -0.13)
+                point3f physics:localPos1 = (0, 0, 0)
+                quatf physics:localRot0 = (1, 0, 0, 0)
+                quatf physics:localRot1 = (1, 0, 0, 0)
+                bool physics:excludeFromArticulation = 0
+            }
+        }
+
+        over "Graphs"
+        {
+            over "holonomic_controller"
+            {
+                over "articulation_controller"
+                {
+                    custom rel inputs:targetPrim = </Galbot_One>
+                }
+
+                over "usd_setup_holonomic_robot"
+                {
+                    custom rel inputs:robotPrim = </Galbot_One>
+                }
+            }
+
+            over "ROS_Odometry"
+            {
+                over "ReadSimTime"
+                {
+                    custom bool inputs:resetOnStop = 1
+                }
+
+                over "ComputeOdometry"
+                {
+                    custom rel inputs:chassisPrim = </Galbot_One/Chassis/base_link>
+                }
+
+                over "PublisherOdometry"
+                {
+                    custom string inputs:chassisFrameId = "base_footprint"
+                }
+
+                over "TFOdom2Robot"
+                {
+                    custom string inputs:childFrameId = "base_footprint"
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,28 @@
+#usda 1.0
+(
+    defaultPrim = "Galbot_One"
+    metersPerUnit = 1
+    upAxis = "Z"
+    doc = "Robot=galbot_one. The option name is the description package stem."
+)
+
+def Xform "Galbot_One" (
+    variants = {
+        string Arms = "arms"
+    }
+    prepend variantSets = ["Arms"]
+)
+{
+    variantSet "Arms" = {
+        "none" {
+
+        }
+        "arms" (
+            prepend payload = @./payloads/Arms/one.usda@
+        ) {
+            prepend rel isaac:physics:robotJoints = </Galbot_One/leg_link4/leg_torso_mount_link/torso_base_link/Arms>
+            prepend rel isaac:physics:robotLinks = </Galbot_One/leg_link4/leg_torso_mount_link/torso_base_link/Arms>
+
+        }
+    }
+}

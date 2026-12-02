@@ -1,0 +1,53 @@
+#usda 1.0
+(
+    defaultPrim = "Galbot_One"
+    metersPerUnit = 1
+    upAxis = "Z"
+    doc = """One arms on torso_base_link.
+
+Same mount as Charlie: body arm_base is (0, 0, 0.39599) with Rx(90), and
+this asset's arm_base is already Rx(90), so the arm root is translated only.
+"""
+)
+
+def Xform "Galbot_One"
+{
+    over "leg_link4"
+    {
+        over "leg_torso_mount_link"
+        {
+            over "torso_base_link"
+            {
+                def "Arms" (
+                    prepend payload = @../../../../components/One_Arms/Galbot_One_Arms.usda@
+                )
+                {
+                    quatd xformOp:orient = (1, 0, 0, 0)
+                    double3 xformOp:scale = (1, 1, 1)
+                    double3 xformOp:translate = (0, 0, 0.39599)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                    over "root_joint" (
+                        active = false
+                    )
+                    {
+                    }
+
+                    over "base_link"
+                    {
+                        def PhysicsFixedJoint "AssemblerFixedJoint"
+                        {
+                            rel physics:body0 = </Galbot_One/leg_link4>
+                            rel physics:body1 = </Galbot_One/leg_link4/leg_torso_mount_link/torso_base_link/Arms/base_link>
+                            point3f physics:localPos0 = (0, 0, 0.39599)
+                            point3f physics:localPos1 = (0, 0, 0)
+                            quatf physics:localRot0 = (1, 0, 0, 0)
+                            quatf physics:localRot1 = (1, 0, 0, 0)
+                            bool physics:excludeFromArticulation = 0
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

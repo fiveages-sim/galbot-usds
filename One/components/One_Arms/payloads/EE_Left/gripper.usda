@@ -1,0 +1,47 @@
+#usda 1.0
+(
+    defaultPrim = "Galbot_One_Arms"
+    metersPerUnit = 1
+    upAxis = "Z"
+    doc = "Hitbot on left_link7 at the previous One mount: (0, 0, 0.08465), (0, 0.70710671, 0, 0.70710685)."
+)
+
+def Xform "Galbot_One_Arms"
+{
+    over "left_link7"
+    {
+        def "Z_EFG_100" (
+            prepend payload = @../../../../../../../grippers/Hitbot/Z-EFG-100/Z_EFG_100.usda@
+            variants = {
+                string Sensor = "none"
+                string Side = "left"
+            }
+        )
+        {
+            quatd xformOp:orient = (0, 0.70710671, 0, 0.70710685)
+            double3 xformOp:scale = (1, 1, 1)
+            double3 xformOp:translate = (0, 0, 0.08465)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+            over "root_joint" (
+                active = false
+            )
+            {
+            }
+
+            over "gripper_base"
+            {
+                def PhysicsFixedJoint "AssemblerFixedJoint"
+                {
+                    rel physics:body0 = </Galbot_One_Arms/left_link7>
+                    rel physics:body1 = </Galbot_One_Arms/left_link7/Z_EFG_100/gripper_base>
+                    point3f physics:localPos0 = (0, 0, 0.08465)
+                    point3f physics:localPos1 = (0, 0, 0)
+                    quatf physics:localRot0 = (0, 0.70710671, 0, 0.70710685)
+                    quatf physics:localRot1 = (1, 0, 0, 0)
+                    bool physics:excludeFromArticulation = 0
+                }
+            }
+        }
+    }
+}

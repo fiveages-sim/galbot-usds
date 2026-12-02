@@ -1,0 +1,29 @@
+#usda 1.0
+(
+    defaultPrim = "Chassis"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+over "Chassis"
+{
+    over "base_link"
+    {
+        over "omni_chassis_base_link"
+        {
+            over "chassis_lidar"
+            {
+                def "mid360" (
+                    prepend payload = @../../../../../../../sensors/mid360.usd@
+                )
+                {
+                    quatf xformOp:orient = (1, 0, 0, 0)
+                    double xformOp:rotateX:unitsResolve = 90
+                    float3 xformOp:scale = (1, 1, 1)
+                    double3 xformOp:translate = (0, 0, 0)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale", "xformOp:rotateX:unitsResolve"]
+                }
+            }
+        }
+    }
+}

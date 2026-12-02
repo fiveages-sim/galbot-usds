@@ -1,0 +1,130 @@
+#usda 1.0
+(
+    customLayerData = {
+        dictionary cameraSettings = {
+            dictionary Front = {
+                double3 position = (5, 0, 0)
+                double radius = 5
+            }
+            dictionary Perspective = {
+                double3 position = (0.48967160030155443, 0.6656606408834171, 0.5175982215046543)
+                double3 target = (-0.06797189201691156, 0.10801714856495137, -0.04004525750384835)
+            }
+            dictionary Right = {
+                double3 position = (0, -5, 0)
+                double radius = 5
+            }
+            dictionary Top = {
+                double3 position = (0, 0, 5)
+                double radius = 5
+            }
+            string boundCamera = "/OmniverseKit_Persp"
+        }
+        dictionary omni_layer = {
+            string authoring_layer = "./Head_Foxtrot.usd"
+            dictionary locked = {
+            }
+            dictionary muteness = {
+            }
+        }
+        dictionary renderSettings = {
+        }
+    }
+    defaultPrim = "Head_Foxtrot"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+over "Head_Foxtrot"
+{
+    over "torso_base_link" (
+        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+    )
+    {
+        point3f physics:centerOfMass = (0.00031999685, 0.38177, 0.023809997)
+        float3 physics:diagonalInertia = (0.0037603278, 0.0020573328, 0.003450207)
+        float physics:mass = 0.48
+        quatf physics:principalAxes = (0.9850147, -0.17167105, -0.016105708, 0.0039819786)
+    }
+
+    over "head_link1" (
+        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+    )
+    {
+        point3f physics:centerOfMass = (-0.00002, 0.00709, -0.0559)
+        float3 physics:diagonalInertia = (0.00035440008, 0.00034068525, 0.000066124645)
+        float physics:mass = 0.08
+        quatf physics:principalAxes = (0.99981993, -0.018974576, -0.0002814622, -0.00021602087)
+    }
+
+    over "joints"
+    {
+        def PhysicsRevoluteJoint "head_joint1" (
+            prepend apiSchemas = ["PhysicsJointStateAPI:angular", "PhysicsDriveAPI:angular"]
+        )
+        {
+            float drive:angular:physics:damping = 0.0002636516
+            float drive:angular:physics:maxForce = 4
+            float drive:angular:physics:stiffness = 0.659129
+            float drive:angular:physics:targetPosition = 0
+            uniform token drive:angular:physics:type = "force"
+            uniform token physics:axis = "Z"
+            custom rel physics:body0
+            append rel physics:body0 = </Head_Foxtrot/torso_base_link>
+            custom rel physics:body1
+            append rel physics:body1 = </Head_Foxtrot/head_link1>
+            float physics:breakForce = 3.4028235e38
+            float physics:breakTorque = 3.4028235e38
+            float physics:JointEquivalentInertia = 0.0010546064
+            point3f physics:localPos0 = (0, 0.36211, 0)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (0.49999997, -0.49999997, -0.49999997, -0.49999997)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+            float physics:lowerLimit = -87.135414
+            float physics:upperLimit = 87.135414
+        }
+
+        def PhysicsRevoluteJoint "head_joint2" (
+            prepend apiSchemas = ["PhysicsJointStateAPI:angular", "PhysicsDriveAPI:angular"]
+        )
+        {
+            float drive:angular:physics:damping = 0.00010887459
+            float drive:angular:physics:maxForce = 4
+            float drive:angular:physics:stiffness = 0.27218646
+            float drive:angular:physics:targetPosition = 0
+            uniform token drive:angular:physics:type = "force"
+            uniform token physics:axis = "Z"
+            custom rel physics:body0
+            append rel physics:body0 = </Head_Foxtrot/head_link1>
+            custom rel physics:body1
+            append rel physics:body1 = </Head_Foxtrot/head_link2>
+            float physics:breakForce = 3.4028235e38
+            float physics:breakTorque = 3.4028235e38
+            float physics:JointEquivalentInertia = 0.00043549837
+            point3f physics:localPos0 = (0, 0, 0)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (0.70710677, -0.70710677, 0, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+            float physics:lowerLimit = -18.400421
+            float physics:upperLimit = 18.400421
+        }
+    }
+
+    over "head_link2" (
+        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+    )
+    {
+        point3f physics:centerOfMass = (0.018349998, -0.03348, 0.00642)
+        float3 physics:diagonalInertia = (0.00024048286, 0.00010520358, 0.00018446357)
+        float physics:mass = 0.08
+        quatf physics:principalAxes = (0.9496295, 0.0066817407, -0.033247016, -0.31153497)
+    }
+
+    def PhysicsFixedJoint "root_joint" (
+        prepend apiSchemas = ["PhysicsArticulationRootAPI"]
+    )
+    {
+        rel physics:body1 = </Head_Foxtrot/torso_base_link>
+    }
+}
+

@@ -1,0 +1,53 @@
+#usda 1.0
+(
+    defaultPrim = "Galbot_G1"
+    metersPerUnit = 1
+    upAxis = "Z"
+    doc = """Head_Golf under torso_base_link.
+
+Head asset already owns torso_head_mount at y=0.37711, so the parent
+mount is identity. Weld Head/torso_base_link to leg_link5.
+"""
+)
+
+def Xform "Galbot_G1"
+{
+    over "leg_link5"
+    {
+        over "leg_end_effector_mount_link"
+        {
+            over "torso_base_link"
+            {
+                def "Head" (
+                    prepend payload = @../../../../components/Head_Golf/Head_Golf.usda@
+                )
+                {
+                    quatd xformOp:orient = (1, 0, 0, 0)
+                    double3 xformOp:scale = (1, 1, 1)
+                    double3 xformOp:translate = (0, 0, 0)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                    over "root_joint" (
+                        active = false
+                    )
+                    {
+                    }
+
+                    over "torso_base_link"
+                    {
+                        def PhysicsFixedJoint "AssemblerFixedJoint"
+                        {
+                            rel physics:body0 = </Galbot_G1/leg_link5>
+                            rel physics:body1 = </Galbot_G1/leg_link5/leg_end_effector_mount_link/torso_base_link/Head/torso_base_link>
+                            point3f physics:localPos0 = (0, 0, 0)
+                            point3f physics:localPos1 = (0, 0, 0)
+                            quatf physics:localRot0 = (1, 0, 0, 0)
+                            quatf physics:localRot1 = (1, 0, 0, 0)
+                            bool physics:excludeFromArticulation = 0
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

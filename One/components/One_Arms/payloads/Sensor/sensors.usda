@@ -1,0 +1,100 @@
+#usda 1.0
+(
+    defaultPrim = "Galbot_One_Arms"
+    metersPerUnit = 1
+    upAxis = "Z"
+    doc = """D415 on the existing camera_link, same mount as the previous One arms.
+
+d415.usd authors optical_frame/Camera. Deactivate that Camera and author
+left_hand_camera / right_hand_camera in place. Local xform stays identity.
+"""
+)
+
+def Xform "Galbot_One_Arms"
+{
+    over "left_link7"
+    {
+        over "left_flange_link"
+        {
+            over "left_camera_link"
+            {
+                def "d415" (
+                    prepend payload = @../../../../../../../sensors/realsense/d415.usd@
+                )
+                {
+                    quatf xformOp:orient = (1, 0, 0, 0)
+                    double xformOp:rotateX:unitsResolve = 90
+                    float3 xformOp:scale = (1, 1, 1)
+                    double3 xformOp:translate = (0, 0, 0)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale", "xformOp:rotateX:unitsResolve"]
+
+                    over "optical_frame"
+                    {
+                        over "Camera" (
+                            active = false
+                        )
+                        {
+                        }
+
+                        def Camera "left_hand_camera"
+                        {
+                            float2 clippingRange = (0.05, 10)
+                            float focalLength = 18.147562
+                            float focusDistance = 0.4
+                            float horizontalAperture = 24.94495
+                            float verticalAperture = 13.93239
+                            token projection = "perspective"
+                            quatd xformOp:orient = (1, 0, 0, 0)
+                            double3 xformOp:scale = (1, 1, 1)
+                            double3 xformOp:translate = (0, 0, 0)
+                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    over "right_link7"
+    {
+        over "right_flange_link"
+        {
+            over "right_camera_link"
+            {
+                def "d415" (
+                    prepend payload = @../../../../../../../sensors/realsense/d415.usd@
+                )
+                {
+                    quatf xformOp:orient = (1, 0, 0, 0)
+                    double xformOp:rotateX:unitsResolve = 90
+                    float3 xformOp:scale = (1, 1, 1)
+                    double3 xformOp:translate = (0, 0, 0)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale", "xformOp:rotateX:unitsResolve"]
+
+                    over "optical_frame"
+                    {
+                        over "Camera" (
+                            active = false
+                        )
+                        {
+                        }
+
+                        def Camera "right_hand_camera"
+                        {
+                            float2 clippingRange = (0.05, 10)
+                            float focalLength = 18.147562
+                            float focusDistance = 0.4
+                            float horizontalAperture = 24.94495
+                            float verticalAperture = 13.93239
+                            token projection = "perspective"
+                            quatd xformOp:orient = (1, 0, 0, 0)
+                            double3 xformOp:scale = (1, 1, 1)
+                            double3 xformOp:translate = (0, 0, 0)
+                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
