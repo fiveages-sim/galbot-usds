@@ -58,10 +58,10 @@ over "Arms"
         prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
     )
     {
-        point3f physics:centerOfMass = (-0.00004, 0.01163, -0.02516)
-        float3 physics:diagonalInertia = (0.02655331, 0.026407935, 0.016221276)
-        float physics:mass = 5.53
-        quatf physics:principalAxes = (0.99292094, 0.0010859573, -0.00037111065, 0.118772045)
+        point3f physics:centerOfMass = (0.00003, 0.0116, -0.02517)
+        float3 physics:diagonalInertia = (0.022317724, 0.023298787, 0.015165037)
+        float physics:mass = 5.7
+        quatf physics:principalAxes = (0.99476093, 0.10213954, 0.003912898, -0.0017509364)
     }
 
     over "joints"
@@ -449,130 +449,130 @@ over "Arms"
         prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
     )
     {
-        point3f physics:centerOfMass = (0.00007, 0.14678, 0.00057)
-        float3 physics:diagonalInertia = (0.15468338, 0.01965029, 0.14633705)
-        float physics:mass = 5.23
-        quatf physics:principalAxes = (0.9999452, -0.0027595318, -0.009351267, 0.0038114712)
+        point3f physics:centerOfMass = (-0.00279, 0.14684, 0.00002)
+        float3 physics:diagonalInertia = (0.041325998, 0.018877648, 0.03321792)
+        float physics:mass = 5.4
+        quatf physics:principalAxes = (0.999025, 0.04160047, -0.010114793, 0.010780881)
     }
 
     over "left_link3" (
         prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
     )
     {
-        point3f physics:centerOfMass = (0.00462, 0.0053, -0.05933)
-        float3 physics:diagonalInertia = (0.06893396, 0.069856055, 0.010177324)
-        float physics:mass = 5.15
-        quatf physics:principalAxes = (0.9996132, 0.00062967726, -0.023504416, -0.014856336)
+        point3f physics:centerOfMass = (0.00458, 0.00518, -0.05994)
+        float3 physics:diagonalInertia = (0.05111824, 0.052287903, 0.009930534)
+        float physics:mass = 5.3
+        quatf physics:principalAxes = (0.9963224, 0.020540055, 0.015087891, 0.081805564)
     }
 
     over "left_link4" (
         prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
     )
     {
-        point3f physics:centerOfMass = (-0.00002, -0.10447, 0.00156)
-        float3 physics:diagonalInertia = (0.043397587, 0.006869861, 0.04026567)
-        float physics:mass = 2.65
-        quatf physics:principalAxes = (0.99998623, -0.0024273274, -0.0046461206, 0.00013117267)
+        point3f physics:centerOfMass = (0.00002, -0.10494, 0.00104)
+        float3 physics:diagonalInertia = (0.014597991, 0.0069881133, 0.011395237)
+        float physics:mass = 2.9
+        quatf physics:principalAxes = (0.9993315, -0.03642786, 0.0028342104, -0.0013128029)
     }
 
     over "left_link5" (
         prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
     )
     {
-        point3f physics:centerOfMass = (0.001, 0.00816, -0.15343)
-        float3 physics:diagonalInertia = (0.07627891, 0.074527115, 0.0044144243)
-        float physics:mass = 2.68
-        quatf physics:principalAxes = (0.998781, 0.02339376, -0.002207279, 0.04341071)
+        point3f physics:centerOfMass = (0.00135, 0.00742, -0.15356)
+        float3 physics:diagonalInertia = (0.013347738, 0.011725798, 0.0043812124)
+        float physics:mass = 2.7
+        quatf physics:principalAxes = (0.99795413, -0.004849613, -0.013194048, 0.062369555)
     }
 
     over "left_link6" (
         prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
     )
     {
-        point3f physics:centerOfMass = (0.00014, -0.00592, 0.00002)
-        float3 physics:diagonalInertia = (0.0015047118, 0.0014877508, 0.0014249372)
-        float physics:mass = 1.38
-        quatf physics:principalAxes = (0.9927897, 0.054866586, -0.050997563, 0.09358191)
+        point3f physics:centerOfMass = (-0.00003, -0.00565, -0.00022)
+        float3 physics:diagonalInertia = (0.0014196358, 0.0014447864, 0.0013863881)
+        float physics:mass = 1.5
+        quatf physics:principalAxes = (0.9840907, 0.09344861, 0.14826466, 0.029162504)
     }
 
     over "left_link7" (
         prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
     )
     {
-        point3f physics:centerOfMass = (-0.09705, 0.0066700005, 0.01357)
-        float3 physics:diagonalInertia = (0.0020807497, 0.015727852, 0.015005958)
-        float physics:mass = 1.31
-        quatf physics:principalAxes = (0.9513195, 0.3032489, 0.023622133, -0.049733333)
+        point3f physics:centerOfMass = (-0.09458, 0.0073, 0.01453)
+        float3 physics:diagonalInertia = (0.00118707, 0.00294016, 0.00346814)
+        float physics:mass = 1.2
+        quatf physics:principalAxes = (0.22005376, -0.95152626, -0.08830253, 0.19589993)
     }
 
     over "right_link1" (
         prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
     )
     {
-        point3f physics:centerOfMass = (-0.00004, 0.01163, -0.02516)
-        float3 physics:diagonalInertia = (0.02655331, 0.026407935, 0.016221276)
-        float physics:mass = 5.53
-        quatf physics:principalAxes = (0.99292094, 0.0010859573, -0.00037111065, 0.118772045)
+        point3f physics:centerOfMass = (-0.00000234722, -0.011706464, -0.025217792)
+        float3 physics:diagonalInertia = (0.02233752, 0.023255156, 0.015170748)
+        float physics:mass = 5.7
+        quatf physics:principalAxes = (0.994965, -0.10019238, -0.0024503558, 0.000300084)
     }
 
     over "right_link2" (
         prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
     )
     {
-        point3f physics:centerOfMass = (0.00007, 0.14678, 0.00057)
-        float3 physics:diagonalInertia = (0.15468338, 0.01965029, 0.14633705)
-        float physics:mass = 5.23
-        quatf physics:principalAxes = (0.9999452, -0.0027595318, -0.009351267, 0.0038114712)
+        point3f physics:centerOfMass = (-0.0026069563, -0.14678052, 0.00014707132)
+        float3 physics:diagonalInertia = (0.041322052, 0.018871486, 0.03321006)
+        float physics:mass = 5.4
+        quatf physics:principalAxes = (0.9990625, -0.041046415, -0.008531461, -0.01080093)
     }
 
     over "right_link3" (
         prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
     )
     {
-        point3f physics:centerOfMass = (0.00462, 0.0053, -0.05933)
-        float3 physics:diagonalInertia = (0.06893396, 0.069856055, 0.010177324)
-        float physics:mass = 5.15
-        quatf physics:principalAxes = (0.9996132, 0.00062967726, -0.023504416, -0.014856336)
+        point3f physics:centerOfMass = (0.0045475825, -0.0051913303, -0.05968076)
+        float3 physics:diagonalInertia = (0.051135372, 0.052308537, 0.009939364)
+        float physics:mass = 5.3
+        quatf physics:principalAxes = (0.9965696, -0.021138716, 0.014854162, -0.07862448)
     }
 
     over "right_link4" (
         prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
     )
     {
-        point3f physics:centerOfMass = (-0.00002, -0.10447, 0.00156)
-        float3 physics:diagonalInertia = (0.043397587, 0.006869861, 0.04026567)
-        float physics:mass = 2.65
-        quatf physics:principalAxes = (0.99998623, -0.0024273274, -0.0046461206, 0.00013117267)
+        point3f physics:centerOfMass = (0.00007290187, 0.10473664, 0.0010063574)
+        float3 physics:diagonalInertia = (0.01459799, 0.006988109, 0.011395243)
+        float physics:mass = 2.9
+        quatf physics:principalAxes = (0.9993315, 0.036428064, -0.0028347978, -0.00131294)
     }
 
     over "right_link5" (
         prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
     )
     {
-        point3f physics:centerOfMass = (0.001, 0.00816, -0.15343)
-        float3 physics:diagonalInertia = (0.07627891, 0.074527115, 0.0044144243)
-        float physics:mass = 2.68
-        quatf physics:principalAxes = (0.998781, 0.02339376, -0.002207279, 0.04341071)
+        point3f physics:centerOfMass = (-0.0015153611, 0.007396267, -0.15345477)
+        float3 physics:diagonalInertia = (0.013345122, 0.011715332, 0.0043934123)
+        float physics:mass = 2.7
+        quatf physics:principalAxes = (0.9979861, -0.005140472, 0.0130820265, -0.06185816)
     }
 
     over "right_link6" (
         prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
     )
     {
-        point3f physics:centerOfMass = (0.00014, -0.00592, 0.00002)
-        float3 physics:diagonalInertia = (0.0015047118, 0.0014877508, 0.0014249372)
-        float physics:mass = 1.38
-        quatf physics:principalAxes = (0.9927897, 0.054866586, -0.050997563, 0.09358191)
+        point3f physics:centerOfMass = (0.00018483253, 0.00562677, -0.00004642668)
+        float3 physics:diagonalInertia = (0.0014193914, 0.0014439655, 0.0013873287)
+        float physics:mass = 1.5
+        quatf physics:principalAxes = (0.98403704, -0.06129506, 0.15953706, 0.049618192)
     }
 
     over "right_link7" (
         prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
     )
     {
-        point3f physics:centerOfMass = (-0.09705, 0.0066700005, 0.01357)
-        float3 physics:diagonalInertia = (0.0020807497, 0.015727852, 0.015005958)
-        float physics:mass = 1.31
-        quatf physics:principalAxes = (0.9513195, 0.3032489, 0.023622133, -0.049733333)
+        point3f physics:centerOfMass = (-0.09497814597, -0.00778916784, 0.01447038064)
+        float3 physics:diagonalInertia = (0.00171351, 0.00360205, 0.00413168)
+        float physics:mass = 1.2
+        quatf physics:principalAxes = (0.95420024, -0.16495286, 0.23954051, -0.07009137)
     }
 
     def PhysicsFixedJoint "root_joint" (

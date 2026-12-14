@@ -45,11 +45,6 @@ def Xform "Galbot_S1"
         {
             over "steering_wheel_controller"
             {
-                over "ReadSimTime"
-                {
-                    custom bool inputs:resetOnStop = 1
-                }
-
                 over "steer_articulation_controller"
                 {
                     custom rel inputs:targetPrim = </Galbot_S1>
@@ -63,11 +58,6 @@ def Xform "Galbot_S1"
 
             over "ROS_Odometry"
             {
-                over "ReadSimTime"
-                {
-                    custom bool inputs:resetOnStop = 1
-                }
-
                 over "ComputeOdometry"
                 {
                     custom rel inputs:chassisPrim = </Galbot_S1/SteeringChassis/base_link>

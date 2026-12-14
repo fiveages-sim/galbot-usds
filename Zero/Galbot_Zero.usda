@@ -53,7 +53,7 @@ def Xform "Galbot_Zero" (
         string Robot = "robot"
         string Sensor = "sensors"
     }
-    prepend variantSets = ["Physics", "Chassis", "Arm_Left", "Arm_Right", "ROS"]
+    prepend variantSets = ["Physics", "ROS", "Chassis", "Arm_Left", "Arm_Right"]
     append variantSets = ["Robot", "Sensor"]
 )
 {

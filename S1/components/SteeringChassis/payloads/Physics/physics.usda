@@ -7,23 +7,25 @@
 
 over "SteeringChassis"
 {
-    # Four collision hulls, 0.187934 m^3, at 1000 kg/m^3.
+    # Standalone chassis mass & box inertia (0.73 x 0.73 x 0.34 m).
+    # Overridden to 1 kg when mounted in Galbot_S1 (whose column_base_link carries 205.5 kg).
     over "base_link" (
         prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "PhysicsArticulationRootAPI"]
     )
     {
         point3f physics:centerOfMass = (-0.010658, -0.000334, 0.186659)
-        float physics:mass = 187.934
+        float3 physics:diagonalInertia = (6.48, 6.48, 10.66)
+        float physics:mass = 120
     }
 
     over "wheel_steering_link1" (
         prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
     )
     {
-        point3f physics:centerOfMass = (0.00015, 0.03309, 0.06755)
-        float3 physics:diagonalInertia = (0.016676808, 0.015414784, 0.0047528385)
-        float physics:mass = 2.14
-        quatf physics:principalAxes = (0.9865497, 0.16331297, -0.0010198721, 0.006905794)
+        point3f physics:centerOfMass = (0.00003, 0.02182, 0.09732)
+        float3 physics:diagonalInertia = (0.06544819, 0.06165536, 0.010696637)
+        float physics:mass = 4.76
+        quatf physics:principalAxes = (0.9990801, 0.042868964, -0.0001540997, 0.0010529689)
     }
 
     over "joints"
@@ -37,7 +39,7 @@ over "SteeringChassis"
             rel physics:body1 = </SteeringChassis/wheel_steering_link1>
             float physics:breakForce = 3.4028235e38
             float physics:breakTorque = 3.4028235e38
-            float physics:JointEquivalentInertia = 0.5787976
+            float physics:JointEquivalentInertia = 1.8013557
             point3f physics:localPos0 = (0.247, -0.247, 0.0535)
             point3f physics:localPos1 = (0, 0, 0)
             quatf physics:localRot0 = (1, 0, 0, 0)
@@ -57,7 +59,7 @@ over "SteeringChassis"
             rel physics:body1 = </SteeringChassis/wheel_driving_link1>
             float physics:breakForce = 3.4028235e38
             float physics:breakTorque = 3.4028235e38
-            float physics:JointEquivalentInertia = 0.0065721213
+            float physics:JointEquivalentInertia = 0.02228691
             point3f physics:localPos0 = (0, 0, 0)
             point3f physics:localPos1 = (0, 0, 0)
             quatf physics:localRot0 = (0.70710677, -0.70710677, 0, 0)
@@ -75,7 +77,7 @@ over "SteeringChassis"
             rel physics:body1 = </SteeringChassis/wheel_steering_link2>
             float physics:breakForce = 3.4028235e38
             float physics:breakTorque = 3.4028235e38
-            float physics:JointEquivalentInertia = 0.57731414
+            float physics:JointEquivalentInertia = 1.8013557
             point3f physics:localPos0 = (0.247, 0.247, 0.0535)
             point3f physics:localPos1 = (0, 0, 0)
             quatf physics:localRot0 = (1, 0, 0, 0)
@@ -95,7 +97,7 @@ over "SteeringChassis"
             rel physics:body1 = </SteeringChassis/wheel_driving_link2>
             float physics:breakForce = 3.4028235e38
             float physics:breakTorque = 3.4028235e38
-            float physics:JointEquivalentInertia = 0.0065759677
+            float physics:JointEquivalentInertia = 0.02228691
             point3f physics:localPos0 = (0, 0, 0)
             point3f physics:localPos1 = (0, 0, 0)
             quatf physics:localRot0 = (0.70710677, -0.70710677, 0, 0)
@@ -113,7 +115,7 @@ over "SteeringChassis"
             rel physics:body1 = </SteeringChassis/wheel_steering_link3>
             float physics:breakForce = 3.4028235e38
             float physics:breakTorque = 3.4028235e38
-            float physics:JointEquivalentInertia = 0.5784374
+            float physics:JointEquivalentInertia = 1.8013557
             point3f physics:localPos0 = (-0.247, -0.247, 0.0535)
             point3f physics:localPos1 = (0, 0, 0)
             quatf physics:localRot0 = (1, 0, 0, 0)
@@ -133,7 +135,7 @@ over "SteeringChassis"
             rel physics:body1 = </SteeringChassis/wheel_driving_link3>
             float physics:breakForce = 3.4028235e38
             float physics:breakTorque = 3.4028235e38
-            float physics:JointEquivalentInertia = 0.0065721213
+            float physics:JointEquivalentInertia = 0.02228691
             point3f physics:localPos0 = (0, 0, 0)
             point3f physics:localPos1 = (0, 0, 0)
             quatf physics:localRot0 = (0.70710677, -0.70710677, 0, 0)
@@ -151,7 +153,7 @@ over "SteeringChassis"
             rel physics:body1 = </SteeringChassis/wheel_steering_link4>
             float physics:breakForce = 3.4028235e38
             float physics:breakTorque = 3.4028235e38
-            float physics:JointEquivalentInertia = 0.57767755
+            float physics:JointEquivalentInertia = 1.8013557
             point3f physics:localPos0 = (-0.247, 0.247, 0.0535)
             point3f physics:localPos1 = (0, 0, 0)
             quatf physics:localRot0 = (1, 0, 0, 0)
@@ -171,7 +173,7 @@ over "SteeringChassis"
             rel physics:body1 = </SteeringChassis/wheel_driving_link4>
             float physics:breakForce = 3.4028235e38
             float physics:breakTorque = 3.4028235e38
-            float physics:JointEquivalentInertia = 0.0065759677
+            float physics:JointEquivalentInertia = 0.02228691
             point3f physics:localPos0 = (0, 0, 0)
             point3f physics:localPos1 = (0, 0, 0)
             quatf physics:localRot0 = (0.70710677, -0.70710677, 0, 0)
@@ -185,69 +187,69 @@ over "SteeringChassis"
         prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
     )
     {
-        point3f physics:centerOfMass = (0, 0, 0.00068)
-        float3 physics:diagonalInertia = (0.0032173148, 0.003217225, 0.00475868)
-        float physics:mass = 1.57
-        quatf physics:principalAxes = (0.99338734, -0.0000993875, 0.000044142766, 0.11481157)
+        point3f physics:centerOfMass = (0, 0.00008, 0.00132)
+        float3 physics:diagonalInertia = (0.010786289, 0.010765839, 0.01625012)
+        float physics:mass = 4.78
+        quatf physics:principalAxes = (0.9999999, 0.0000528784, -2.5857315e-8, 0.0004889957)
     }
 
     over "wheel_steering_link2" (
         prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
     )
     {
-        point3f physics:centerOfMass = (-0.00015, -0.03309, 0.06755)
-        float3 physics:diagonalInertia = (0.016676808, 0.015414784, 0.0047528385)
-        float physics:mass = 2.14
-        quatf physics:principalAxes = (0.9865497, 0.16331297, -0.0010198721, 0.006905794)
+        point3f physics:centerOfMass = (-0.00003, -0.02182, 0.09732)
+        float3 physics:diagonalInertia = (0.06544819, 0.06165536, 0.010696637)
+        float physics:mass = 4.76
+        quatf physics:principalAxes = (0.9990801, -0.042868964, 0.0001540997, 0.0010529689)
     }
 
     over "wheel_driving_link2" (
         prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
     )
     {
-        point3f physics:centerOfMass = (0, 0, -0.00068)
-        float3 physics:diagonalInertia = (0.0032173148, 0.003217225, 0.00475868)
-        float physics:mass = 1.57
-        quatf physics:principalAxes = (0.99338734, -0.0000993875, 0.000044142766, 0.11481157)
+        point3f physics:centerOfMass = (0, -0.00008, -0.00132)
+        float3 physics:diagonalInertia = (0.010786289, 0.010765839, 0.01625012)
+        float physics:mass = 4.78
+        quatf physics:principalAxes = (0.9999999, 0.0000528784, 2.5857315e-8, -0.0004889957)
     }
 
     over "wheel_steering_link3" (
         prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
     )
     {
-        point3f physics:centerOfMass = (0.00015, 0.03309, 0.06755)
-        float3 physics:diagonalInertia = (0.016676808, 0.015414784, 0.0047528385)
-        float physics:mass = 2.14
-        quatf physics:principalAxes = (0.9865497, 0.16331297, -0.0010198721, 0.006905794)
+        point3f physics:centerOfMass = (0.00003, 0.02182, 0.09732)
+        float3 physics:diagonalInertia = (0.06544819, 0.06165536, 0.010696637)
+        float physics:mass = 4.76
+        quatf physics:principalAxes = (0.9990801, 0.042868964, -0.0001540997, 0.0010529689)
     }
 
     over "wheel_driving_link3" (
         prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
     )
     {
-        point3f physics:centerOfMass = (0, 0, 0.00068)
-        float3 physics:diagonalInertia = (0.0032173148, 0.003217225, 0.00475868)
-        float physics:mass = 1.57
-        quatf physics:principalAxes = (0.99338734, -0.0000993875, 0.000044142766, 0.11481157)
+        point3f physics:centerOfMass = (0, -0.00008, 0.00132)
+        float3 physics:diagonalInertia = (0.010786289, 0.010765839, 0.01625012)
+        float physics:mass = 4.78
+        quatf physics:principalAxes = (0.9999999, -0.0000528784, 2.5857315e-8, 0.0004889957)
     }
 
     over "wheel_steering_link4" (
         prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
     )
     {
-        point3f physics:centerOfMass = (-0.00015, -0.03309, 0.06755)
-        float3 physics:diagonalInertia = (0.016676808, 0.015414784, 0.0047528385)
-        float physics:mass = 2.14
-        quatf physics:principalAxes = (0.9865497, 0.16331297, -0.0010198721, 0.006905794)
+        point3f physics:centerOfMass = (-0.00003, -0.02182, 0.09732)
+        float3 physics:diagonalInertia = (0.06544819, 0.06165536, 0.010696637)
+        float physics:mass = 4.76
+        quatf physics:principalAxes = (0.9990801, -0.042868964, 0.0001540997, 0.0010529689)
     }
 
     over "wheel_driving_link4" (
         prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
     )
     {
-        point3f physics:centerOfMass = (0, 0, -0.00068)
-        float3 physics:diagonalInertia = (0.0032173148, 0.003217225, 0.00475868)
-        float physics:mass = 1.57
-        quatf physics:principalAxes = (0.99338734, -0.0000993875, 0.000044142766, 0.11481157)
+        point3f physics:centerOfMass = (0, -0.00008, -0.00132)
+        float3 physics:diagonalInertia = (0.010786289, 0.010765839, 0.01625012)
+        float physics:mass = 4.78
+        quatf physics:principalAxes = (0.9999999, 0.0000528784, 2.5857315e-8, -0.0004889957)
     }
 }

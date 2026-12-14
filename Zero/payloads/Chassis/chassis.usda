@@ -58,17 +58,10 @@ def Xform "Galbot_Zero"
                 }
             }
 
-            # Authored here, not in ROS=fiveages: this Chassis payload is the
-            # stronger opinion, so namespace / frame edits in fiveages.usda do
-            # not win. Same contract as G1D: /tf is world→odom→base_footprint.
+            # Same contract as G1D: /tf is world→odom→base_footprint.
             # robot_state_publisher owns base_footprint→base_link and the links.
             over "ROS_Odometry"
             {
-                over "ReadSimTime"
-                {
-                    custom bool inputs:resetOnStop = 1
-                }
-
                 # URDF base_footprint is identity to chassis base_link.
                 # /Galbot_Zero/base_link is the lift mount (xacro offset
                 # -0.1045 0 0.1504). Latching that prim and still letting RSP

@@ -51,10 +51,22 @@ over "Galbot_S1" (
         delete apiSchemas = ["PhysicsArticulationRootAPI"]
     )
     {
-        point3f physics:centerOfMass = (-0.10189999, 0.0001, 0.45330998)
-        float3 physics:diagonalInertia = (94.84934, 94.91295, 10.372078)
-        float physics:mass = 201.5
-        quatf physics:principalAxes = (0.9887426, 0.011292506, -0.10925799, -0.10160373)
+        point3f physics:centerOfMass = (-0.08889, 0.0005, 0.42468)
+        float3 physics:diagonalInertia = (84.440704, 84.62217, 8.990135)
+        float physics:mass = 205.5
+        quatf physics:principalAxes = (0.99122214, 0.008927296, -0.107038416, -0.07708326)
+    }
+
+    over "SteeringChassis"
+    {
+        # Upstream URDF puts combined chassis+column mass (206.5 kg) on column_base_link
+        # (/Galbot_S1/base_link). Keep 1 kg here so total = 206.5 kg without double-counting.
+        over "base_link"
+        {
+            point3f physics:centerOfMass = (-0.010658, -0.000334, 0.186659)
+            float3 physics:diagonalInertia = (0.05, 0.05, 0.05)
+            float physics:mass = 1
+        }
     }
 
     over "torso_lift_link1" (
@@ -62,9 +74,9 @@ over "Galbot_S1" (
     )
     {
         point3f physics:centerOfMass = (0.046329997, -0.00014, 0.09888)
-        float3 physics:diagonalInertia = (0.9800198, 0.9101441, 0.56798816)
-        float physics:mass = 37.84
-        quatf physics:principalAxes = (0.954405, -0.0077345874, -0.2976258, 0.02168219)
+        float3 physics:diagonalInertia = (0.9730673, 0.9020324, 0.56250894)
+        float physics:mass = 37.23
+        quatf physics:principalAxes = (0.95146817, -0.0077981623, -0.3061879, 0.029942986)
     }
 
     over "joints"
@@ -155,20 +167,20 @@ over "Galbot_S1" (
         prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
     )
     {
-        point3f physics:centerOfMass = (-0.04632, -0.01375, -0.002)
-        float3 physics:diagonalInertia = (0.0012105302, 0.0041953544, 0.004248455)
-        float physics:mass = 1.17
-        quatf physics:principalAxes = (0.97281224, -0.17484725, 0.031521067, -0.14856462)
+        point3f physics:centerOfMass = (-0.04667, -0.01219, -0.00256)
+        float3 physics:diagonalInertia = (0.001143474, 0.0041487543, 0.0042797015)
+        float physics:mass = 1.2
+        quatf physics:principalAxes = (0.9907662, 0.0306272, -0.007854882, -0.1318434)
     }
 
     over "head_link2" (
         prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
     )
     {
-        point3f physics:centerOfMass = (0.11334, 0.11444999, 0.0061)
-        float3 physics:diagonalInertia = (0.13471137, 0.11848062, 0.13537112)
-        float physics:mass = 1.62
-        quatf physics:principalAxes = (0.96332633, -0.013933521, 0.0477924, 0.26367432)
+        point3f physics:centerOfMass = (0.12188001, 0.10899, 0.0059500006)
+        float3 physics:diagonalInertia = (0.12965335, 0.117721535, 0.13046393)
+        float physics:mass = 1.44
+        quatf physics:principalAxes = (0.93519694, 0.061312016, -0.19132324, 0.2916216)
     }
 }
 

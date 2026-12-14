@@ -152,20 +152,25 @@ def "SteeringChassis"
                 )
                 prepend uint inputs:execIn.connect = </SteeringChassis/Graphs/steering_wheel_controller/OnPlaybackTick.outputs:tick>
                 custom double inputs:alignFull = 0.13962634015954636
-                custom double inputs:alignZero = 0.7853981633974483
+                custom double inputs:alignZero = 0.6108652381980153
+                custom double inputs:angularAccel = 2
                 custom double inputs:angularDeadband = 0.05
+                custom double inputs:cmdTau = 0.12
                 custom double inputs:commandTimeout = 0.25
-                custom double inputs:flipHysteresis = 0
-                custom double inputs:flipVelocityScale = 0.2
+                custom double inputs:flipHysteresis = 0.3490658503988659
+                custom double inputs:flipVelocityScale = 0.35
                 custom bool inputs:holdSteerOnStop = 1
+                custom double inputs:linearAccel = 1.2
                 custom double inputs:linearDeadband = 0.02
                 custom double inputs:linearGain = 12.091898428053204
+                custom double inputs:maxSteerAngle = 2.6179938779914944
                 custom int inputs:msgCount
                 prepend int inputs:msgCount.connect = </SteeringChassis/Graphs/steering_wheel_controller/cmd_msg_counter.outputs:count>
                 custom double inputs:simTime
                 prepend double inputs:simTime.connect = </SteeringChassis/Graphs/steering_wheel_controller/ReadSimTime.outputs:simulationTime>
                 custom double inputs:steerSlew = 3.141592653589793
                 custom token[] inputs:steerJointNames = ["wheel_steering_joint1", "wheel_steering_joint2", "wheel_steering_joint3", "wheel_steering_joint4"]
+                custom double inputs:wheelAccel = 0
                 custom token[] inputs:wheelJointNames = ["wheel_driving_joint1", "wheel_driving_joint2", "wheel_driving_joint3", "wheel_driving_joint4"]
                 custom double[] inputs:wheelXY = [0.247, -0.247, 0.247, 0.247, -0.247, -0.247, -0.247, 0.247]
                 token node:type = "fasim.steering.nodes.SwerveController"

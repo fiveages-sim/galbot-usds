@@ -61,11 +61,6 @@ def Xform "Galbot_One"
 
             over "ROS_Odometry"
             {
-                over "ReadSimTime"
-                {
-                    custom bool inputs:resetOnStop = 1
-                }
-
                 over "ComputeOdometry"
                 {
                     custom rel inputs:chassisPrim = </Galbot_One/Chassis/base_link>

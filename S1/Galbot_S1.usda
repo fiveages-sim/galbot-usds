@@ -52,7 +52,7 @@ def Xform "Galbot_S1" (
         string Robot = "none"
         string Sensor = "sensors"
     }
-    prepend variantSets = ["Physics", "Chassis", "Arms", "ROS"]
+    prepend variantSets = ["Physics", "ROS", "Chassis", "Arms"]
     append variantSets = ["Robot", "Sensor"]
 )
 {
@@ -103,6 +103,11 @@ def Xform "Galbot_S1" (
     variantSet "ROS" = {
         "none" (
             prepend payload = @./payloads/ROS/none.usda@
+        ) {
+
+        }
+        "enable" (
+            prepend payload = @./payloads/ROS/enable.usda@
         ) {
 
         }
