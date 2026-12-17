@@ -263,5 +263,13 @@ def Xform "Gripper_Ge103In"
     def Scope "VisualMaterials"
     {
     }
+
+    def Xform "pad_tcp"
+    {
+        quatd xformOp:orient = (0.7071067811865476, 0, 0, 0.7071067811865475)
+        double3 xformOp:scale = (1, 1, 1)
+        double3 xformOp:translate = (0.10995, -0.035, -0.078)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+    }
 }
 

@@ -114,8 +114,8 @@ over "Arms"
             point3f physics:localPos1 = (0, 0, 0)
             quatf physics:localRot0 = (0.0000025821914, 0.0000025822008, -0.7071081, -0.7071055)
             quatf physics:localRot1 = (1, 0, 0, 0)
-            float physics:lowerLimit = -114.99262
-            float physics:upperLimit = 99.99832
+            float physics:lowerLimit = -113.49262
+            float physics:upperLimit = 98.49832
             float state:angular:physics:position = 0
             float state:angular:physics:velocity = 0
         }
@@ -168,8 +168,8 @@ over "Arms"
             point3f physics:localPos1 = (0, 0, 0)
             quatf physics:localRot0 = (0.7071055, -0.7071081, 0, 0)
             quatf physics:localRot1 = (1, 0, 0, 0)
-            float physics:lowerLimit = -110.00789
-            float physics:upperLimit = 150.00035
+            float physics:lowerLimit = -148.4992
+            float physics:upperLimit = 108.50675
             float state:angular:physics:position = 0
             float state:angular:physics:velocity = 0
         }
@@ -303,8 +303,8 @@ over "Arms"
             point3f physics:localPos1 = (0, 0, 0)
             quatf physics:localRot0 = (-0.7071081, 0.7071055, 0.0000025821914, -0.0000025822008)
             quatf physics:localRot1 = (0, 0, 1, 0)
-            float physics:lowerLimit = -99.99832
-            float physics:upperLimit = 114.99262
+            float physics:lowerLimit = -113.49262
+            float physics:upperLimit = 98.49832
             float state:angular:physics:position = 0
             float state:angular:physics:velocity = 0
         }
@@ -357,8 +357,8 @@ over "Arms"
             point3f physics:localPos1 = (0, 0, 0)
             quatf physics:localRot0 = (0, 0, 0.7071055, 0.7071081)
             quatf physics:localRot1 = (0, 0, 1, 0)
-            float physics:lowerLimit = -150.00035
-            float physics:upperLimit = 110.00216
+            float physics:lowerLimit = -148.4992
+            float physics:upperLimit = 108.50675
             float state:angular:physics:position = 0
             float state:angular:physics:velocity = 0
         }

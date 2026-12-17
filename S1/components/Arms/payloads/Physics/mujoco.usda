@@ -396,8 +396,8 @@ over "Arms"
             uniform double mjc:forceRange:min = -108
             uniform double mjc:forceRange:max = 108
             uniform token mjc:ctrlLimited = "true"
-            uniform double mjc:ctrlRange:min = -114.99262
-            uniform double mjc:ctrlRange:max = 99.99832
+            uniform double mjc:ctrlRange:min = -113.49262
+            uniform double mjc:ctrlRange:max = 98.49832
             rel mjc:target = </Arms/joints/left_joint2>
         }
 
@@ -426,8 +426,8 @@ over "Arms"
             uniform double mjc:forceRange:min = -66
             uniform double mjc:forceRange:max = 66
             uniform token mjc:ctrlLimited = "true"
-            uniform double mjc:ctrlRange:min = -110.00789
-            uniform double mjc:ctrlRange:max = 150.00035
+            uniform double mjc:ctrlRange:min = -148.4992
+            uniform double mjc:ctrlRange:max = 108.50675
             rel mjc:target = </Arms/joints/left_joint4>
         }
 
@@ -501,8 +501,8 @@ over "Arms"
             uniform double mjc:forceRange:min = -108
             uniform double mjc:forceRange:max = 108
             uniform token mjc:ctrlLimited = "true"
-            uniform double mjc:ctrlRange:min = -99.99832
-            uniform double mjc:ctrlRange:max = 114.99262
+            uniform double mjc:ctrlRange:min = -113.49262
+            uniform double mjc:ctrlRange:max = 98.49832
             rel mjc:target = </Arms/joints/right_joint2>
         }
 
@@ -531,8 +531,8 @@ over "Arms"
             uniform double mjc:forceRange:min = -66
             uniform double mjc:forceRange:max = 66
             uniform token mjc:ctrlLimited = "true"
-            uniform double mjc:ctrlRange:min = -150.00035
-            uniform double mjc:ctrlRange:max = 110.00216
+            uniform double mjc:ctrlRange:min = -148.4992
+            uniform double mjc:ctrlRange:max = 108.50675
             rel mjc:target = </Arms/joints/right_joint4>
         }
 

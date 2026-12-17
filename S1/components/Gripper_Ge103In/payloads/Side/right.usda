@@ -18,6 +18,11 @@ def "Gripper_Ge103In"
         </Gripper_Ge103In/joints/right_passive_joint>,
     ]
 
+    over "pad_tcp"
+    {
+        double3 xformOp:translate = (0.10995, 0.035, -0.078)
+    }
+
     over "base_link"
     {
         point3f physics:centerOfMass = (0.054959986, 0.0020077338, -0.04860537)
@@ -200,8 +205,8 @@ def "Gripper_Ge103In"
             point3f physics:localPos1 = (0, 0, 0)
             quatf physics:localRot0 = (0.262595059, -0.262595999, 0.6565379, 0.6565402975)
             quatf physics:localRot1 = (0, 0, 1, 0)
-            float physics:lowerLimit = -93.718704
-            float physics:upperLimit = 0
+            float physics:lowerLimit = 0
+            float physics:upperLimit = 93.718704
             float physxJoint:maxJointVelocity = 85.943665
             float state:angular:physics:position = 0
             float state:angular:physics:velocity = 0
@@ -227,8 +232,8 @@ def "Gripper_Ge103In"
             point3f physics:localPos1 = (0, 0, 0)
             quatf physics:localRot0 = (0, -0.9191432294, -0.3939235, 0)
             quatf physics:localRot1 = (0, 0, 1, 0)
-            float physics:lowerLimit = -18.743742
-            float physics:upperLimit = 112.46245
+            float physics:lowerLimit = -112.46245
+            float physics:upperLimit = 18.743742
             float physxMimicJoint:rotZ:dampingRatio = 0
             float physxMimicJoint:rotZ:gearing = 1
             float physxMimicJoint:rotZ:naturalFrequency = 0
@@ -258,8 +263,8 @@ def "Gripper_Ge103In"
             point3f physics:localPos1 = (0, 0, 0)
             quatf physics:localRot0 = (0.262595059, -0.262595999, 0.6565379, 0.6565402975)
             quatf physics:localRot1 = (0, 0, 1, 0)
-            float physics:lowerLimit = -112.46245
-            float physics:upperLimit = 18.743742
+            float physics:lowerLimit = -18.743742
+            float physics:upperLimit = 112.46245
             float physxMimicJoint:rotZ:dampingRatio = 0
             float physxMimicJoint:rotZ:gearing = -1
             float physxMimicJoint:rotZ:naturalFrequency = 0
@@ -294,8 +299,8 @@ def "Gripper_Ge103In"
             uniform double mjc:forceRange:min = -20
             uniform double mjc:forceRange:max = 20
             uniform token mjc:ctrlLimited = "true"
-            uniform double mjc:ctrlRange:min = -93.718704
-            uniform double mjc:ctrlRange:max = 0
+            uniform double mjc:ctrlRange:min = 0
+            uniform double mjc:ctrlRange:max = 93.718704
             rel mjc:target = </Gripper_Ge103In/joints/right_gripper_joint>
         }
     }
